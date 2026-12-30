@@ -10,7 +10,7 @@
     <title>Walimatul Urus — Aizat &amp; Amira</title>
     <meta
       name="description"
-      content="Jemputan Walimatul Urus Muhammad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad • 05 Jun 2027 • Dewan Telekom, Taiping"
+      content="Jemputan Walimatul Urus Muhamad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad • 05 Jun 2027 • Dewan Telekom, Taiping"
     />
 
     <!-- Open Graph Preview (for WhatsApp / social sharing) -->
@@ -268,13 +268,13 @@
 
             <p class="inv-greeting reveal delay-2" data-bind="greeting">
               Dengan penuh kesyukuran dan seikhlas hati kami menjemput
-              Dato/Datin/Tuan/Puan/Encik/Cik bagi meraikan majlis perkahwinan
+              Dato/Datin/Tuan/Puan/Encik/Cik sekeluarga bagi meraikan majlis perkahwinan
               anakanda kami
             </p>
 
             <div class="couple-full reveal delay-3">
               <p class="couple-fullname" data-bind="groomFull">
-                Muhammad Aizat bin Nasir
+                Muhamad Aizat bin Nasir
               </p>
               <img
                 src="assets/ampersand.svg"
@@ -313,104 +313,31 @@
             aria-hidden="true"
           />
 
-          <div class="slide-content">
-            <span class="section-eyebrow reveal">Simpan Tarikh</span>
-            <h2 class="section-title reveal delay-1">Menghitung Hari</h2>
-            <img
-              src="assets/divider.svg"
-              alt=""
-              class="ornament-divider-sm reveal delay-1"
-              aria-hidden="true"
-            />
+          <div class="slide-content print-page">
+            <h2 class="print-title reveal">Menghitung Hari</h2>
 
-            <!-- Live Countdown -->
-            <div class="countdown-grid reveal delay-2" id="countdownGrid" aria-live="polite">
-              <div class="cd-box">
-                <span class="cd-num" id="cdDays">00</span>
-                <span class="cd-label">Hari</span>
+            <!-- Live countdown, held between the logo's two leaf sprays -->
+            <div class="countdown reveal delay-1" id="countdown">
+              <img src="assets/spray-left.png" alt="" class="countdown-spray" aria-hidden="true" />
+              <p class="countdown-text">
+                <span class="countdown-days" id="cdDays">0</span>
+                <span class="countdown-unit">hari lagi</span>
+              </p>
+              <img src="assets/spray-right.png" alt="" class="countdown-spray" aria-hidden="true" />
+            </div>
+            <p class="countdown-rest reveal delay-1" id="cdRest"></p>
+
+            <div class="month reveal delay-2">
+              <p class="month-name">Jun 2027</p>
+              <div class="month-grid month-weekdays" aria-hidden="true">
+                <span>Ahd</span><span>Isn</span><span>Sel</span><span>Rab</span><span>Kha</span><span>Jum</span><span>Sab</span>
               </div>
-              <div class="cd-box">
-                <span class="cd-num" id="cdHours">00</span>
-                <span class="cd-label">Jam</span>
-              </div>
-              <div class="cd-box">
-                <span class="cd-num" id="cdMins">00</span>
-                <span class="cd-label">Minit</span>
-              </div>
-              <div class="cd-box">
-                <span class="cd-num" id="cdSecs">00</span>
-                <span class="cd-label">Saat</span>
+              <div class="month-grid" id="calDays">
+                <!-- Populated by app.js -->
               </div>
             </div>
 
-            <!-- Mini June 2027 Calendar -->
-            <div class="paper-card calendar-card reveal delay-3">
-              <div class="cal-header">
-                <span class="cal-month">Jun 2027</span>
-                <span class="cal-tag">Sabtu, 05 Jun</span>
-              </div>
-              <div class="cal-weekdays" aria-hidden="true">
-                <span>Aha</span>
-                <span>Isn</span>
-                <span>Sel</span>
-                <span>Rab</span>
-                <span>Kha</span>
-                <span>Jum</span>
-                <span>Sab</span>
-              </div>
-              <div class="cal-days" id="calDays">
-                <!-- Populated dynamically for June 2027 -->
-              </div>
-            </div>
-
-            <!-- Add to Calendar Actions -->
-            <div class="action-row reveal delay-4">
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pill-btn pill-primary"
-                id="googleCalBtn"
-              >
-                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
-                  <rect
-                    x="3.5"
-                    y="5"
-                    width="17"
-                    height="15.5"
-                    rx="2.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  />
-                  <path
-                    d="M8 3.5v3M16 3.5v3M3.5 9.5h17"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                  />
-                </svg>
-                <span>Google Calendar</span>
-              </a>
-              <button
-                type="button"
-                class="pill-btn pill-outline"
-                id="downloadIcsBtn"
-              >
-                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
-                  <path
-                    d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span>Apple / .ics</span>
-              </button>
-            </div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="text-link reveal delay-3" id="googleCalBtn">Simpan dalam Google Calendar</a>
           </div>
         </section>
 
@@ -422,35 +349,19 @@
           data-label="Atur Cara"
           data-nav="kalendar"
         >
-          <img
-            src="assets/floral.svg"
-            alt=""
-            class="floral-bg floral-soft-br"
-            aria-hidden="true"
-          />
+          <img src="assets/spray-left.png" alt="" class="programme-spray programme-spray-top" aria-hidden="true" />
+          <img src="assets/spray-right.png" alt="" class="programme-spray programme-spray-bottom" aria-hidden="true" />
 
-          <div class="slide-content">
-            <span class="section-eyebrow reveal">Tentatif Majlis</span>
-            <h2 class="section-title reveal delay-1">Atur Cara</h2>
-            <img
-              src="assets/divider.svg"
-              alt=""
-              class="ornament-divider-sm reveal delay-1"
-              aria-hidden="true"
-            />
+          <div class="slide-content programme">
+            <h2 class="print-title reveal">Atur Cara Majlis</h2>
 
-            <div class="paper-card timeline-card reveal delay-2">
-              <ol class="timeline" id="timelineList">
-                <!-- Populated from config.js -->
-              </ol>
-            </div>
+            <ol class="programme-list" id="programmeList">
+              <!-- Populated from config.js -->
+            </ol>
 
-            <div class="dresscode-note reveal delay-3">
-              <span class="dresscode-label">Kod Pakaian</span>
-              <p class="dresscode-text" data-bind="dressCode">
-                Bebas &amp; Sopan (Tema Neutral / Krim / Coklat Lembut)
-              </p>
-            </div>
+            <img src="assets/sprig.png" alt="" class="programme-sprig reveal delay-4" aria-hidden="true" />
+
+            <p class="programme-dress reveal delay-4"><span class="programme-dress-label">Kod Pakaian</span><span data-bind="dressCode">Bebas &amp; Sopan</span></p>
           </div>
         </section>
 
@@ -469,100 +380,30 @@
             aria-hidden="true"
           />
 
-          <div class="slide-content">
-            <span class="section-eyebrow reveal">Petunjuk Arah</span>
-            <h2 class="section-title reveal delay-1">Lokasi Majlis</h2>
-            <img
-              src="assets/divider.svg"
-              alt=""
-              class="ornament-divider-sm reveal delay-1"
-              aria-hidden="true"
-            />
+          <div class="slide-content print-page">
+            <h2 class="print-title reveal">Lokasi Majlis</h2>
 
-            <div class="paper-card map-card reveal delay-2">
-              <div class="map-frame">
-                <iframe
-                  id="mapIframe"
-                  title="Peta Dewan Telekom, Taiping"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="venue-meta">
-                <p class="venue-title" data-bind="venueName">
-                  Dewan Telekom, Taiping
-                </p>
-                <p class="venue-addr" data-bind="venueAddress">
-                  Dewan Telekom, Taiping, Perak, Malaysia
-                </p>
-                <button
-                  type="button"
-                  class="copy-inline-btn"
-                  id="copyAddressBtn"
-                >
-                  <svg viewBox="0 0 24 24" class="mini-icon" aria-hidden="true">
-                    <rect
-                      x="9"
-                      y="9"
-                      width="11"
-                      height="11"
-                      rx="2"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                    />
-                    <path
-                      d="M5 15V6a2 2 0 0 1 2-2h9"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                  <span>Salin Alamat</span>
-                </button>
-              </div>
+            <p class="venue-name reveal delay-1" data-bind="venueName">Dewan Telekom, Taiping</p>
+            <p class="venue-area reveal delay-1" data-bind="venueArea">Perak, Malaysia</p>
+
+            <!-- The map is a picture-like preview: swipes pass over it, a tap opens Google Maps -->
+            <div class="venue-map reveal delay-2">
+              <iframe
+                id="mapIframe"
+                title="Peta Dewan Telekom, Taiping"
+                loading="lazy"
+                tabindex="-1"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="venue-map-link" id="mapLink" aria-label="Buka peta di Google Maps"></a>
+              <img src="assets/spray-right.png" alt="" class="venue-spray" aria-hidden="true" />
             </div>
 
-            <div class="action-row reveal delay-3">
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pill-btn pill-primary"
-                id="googleMapsBtn"
-              >
-                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
-                  <path
-                    d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  />
-                  <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6" />
-                </svg>
-                <span>Google Maps</span>
-              </a>
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pill-btn pill-outline"
-                id="wazeBtn"
-              >
-                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
-                  <path
-                    d="m3.5 11.5 17-7-7 17-2.7-7.3-7.3-2.7Z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span>Waze</span>
-              </a>
+            <div class="venue-links reveal delay-3">
+              <a href="#" target="_blank" rel="noopener noreferrer" id="googleMapsBtn">Google Maps</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" id="wazeBtn">Waze</a>
             </div>
+            <button type="button" class="text-link reveal delay-3" id="copyAddressBtn">Salin alamat</button>
           </div>
         </section>
 
@@ -642,108 +483,53 @@
             aria-hidden="true"
           />
 
-          <div class="slide-content">
-            <span class="section-eyebrow reveal">Pengesahan Kehadiran</span>
-            <h2 class="section-title reveal delay-1">RSVP</h2>
-            <img
-              src="assets/divider.svg"
-              alt=""
-              class="ornament-divider-sm reveal delay-1"
-              aria-hidden="true"
-            />
+          <div class="slide-content print-page">
+            <img src="assets/sprig.png" alt="" class="print-sprig reveal" aria-hidden="true" />
+            <h2 class="print-title reveal">Sahkan Kehadiran</h2>
 
-            <div class="rsvp-stats reveal delay-2" id="rsvpStats">
-              <div class="stat-pill">
-                <strong id="statAttending">0</strong>
-                <span>Hadir</span>
+            <form id="rsvpForm" class="reply-form reveal delay-2" novalidate>
+              <div class="reply-line">
+                <label for="rsvpName">Nama</label>
+                <input type="text" id="rsvpName" name="name" autocomplete="name" maxlength="80" required />
               </div>
-              <div class="stat-pill">
-                <strong id="statGuests">0</strong>
-                <span>Tetamu</span>
+
+              <div class="reply-line">
+                <label for="rsvpPhone">No. telefon</label>
+                <input type="tel" id="rsvpPhone" name="phone" autocomplete="tel" maxlength="20" />
               </div>
-              <div class="stat-pill">
-                <strong id="statDeclined">0</strong>
-                <span>Tidak Hadir</span>
+
+              <div class="reply-choice" role="radiogroup" aria-label="Kehadiran">
+                <label>
+                  <input type="radio" name="status" value="Hadir" checked />
+                  <span>Hadir</span>
+                </label>
+                <label>
+                  <input type="radio" name="status" value="Tidak Hadir" />
+                  <span>Tidak hadir</span>
+                </label>
               </div>
-            </div>
 
-            <div class="paper-card rsvp-card reveal delay-3">
-              <form id="rsvpForm" novalidate>
-                <div class="form-field">
-                  <label for="rsvpName">Nama Penuh</label>
-                  <input
-                    type="text"
-                    id="rsvpName"
-                    name="name"
-                    placeholder="Contoh: Ahmad bin Ali"
-                    required
-                  />
-                </div>
-
-                <div class="form-field">
-                  <label for="rsvpPhone">No. Telefon</label>
-                  <input
-                    type="tel"
-                    id="rsvpPhone"
-                    name="phone"
-                    placeholder="Contoh: 012-345 6789"
-                  />
-                </div>
-
-                <div class="form-field">
-                  <span class="field-label">Status Kehadiran</span>
-                  <div class="status-toggle" role="radiogroup" aria-label="Status Kehadiran">
-                    <label class="status-opt">
-                      <input type="radio" name="status" value="Hadir" checked />
-                      <span>Hadir</span>
-                    </label>
-                    <label class="status-opt">
-                      <input type="radio" name="status" value="Tidak Hadir" />
-                      <span>Tidak Hadir</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="form-field" id="paxField">
-                  <span class="field-label">Bilangan Tetamu</span>
-                  <div class="stepper">
-                    <button type="button" class="step-btn" id="paxMinus" aria-label="Kurangkan">
-                      −
-                    </button>
-                    <span class="step-val" id="paxValue">1</span>
-                    <button type="button" class="step-btn" id="paxPlus" aria-label="Tambahkan">
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div class="form-field">
-                  <label for="rsvpWish">Ucapan &amp; Doa (Pilihan)</label>
-                  <textarea
-                    id="rsvpWish"
-                    name="wish"
-                    rows="2"
-                    placeholder="Titipkan ucapan & doa buat pengantin..."
-                  ></textarea>
-                </div>
-
-                <button type="submit" class="pill-btn pill-primary full-w">
-                  <span>Hantar Pengesahan</span>
-                </button>
-              </form>
-
-              <div class="rsvp-success" id="rsvpSuccess" hidden>
-                <div class="success-icon" aria-hidden="true">✓</div>
-                <h3>Terima Kasih!</h3>
-                <p id="rsvpSuccessText"></p>
-                <button
-                  type="button"
-                  class="pill-btn pill-outline"
-                  id="rsvpResetBtn"
-                >
-                  Hantar RSVP Lain
-                </button>
+              <div class="reply-line reply-pax" id="paxField">
+                <span>Bilangan tetamu</span>
+                <span class="reply-stepper">
+                  <button type="button" id="paxMinus" aria-label="Kurangkan">−</button>
+                  <span id="paxValue" aria-live="polite">1</span>
+                  <button type="button" id="paxPlus" aria-label="Tambahkan">+</button>
+                </span>
               </div>
+
+              <div class="reply-line reply-wish">
+                <label for="rsvpWish">Ucapan</label>
+                <textarea id="rsvpWish" name="wish" rows="2" maxlength="180"></textarea>
+              </div>
+
+              <button type="submit" class="pill-btn pill-primary reply-send">Hantar</button>
+            </form>
+
+            <div class="reply-thanks" id="rsvpSuccess" hidden>
+              <h3>Terima kasih</h3>
+              <p id="rsvpSuccessText"></p>
+              <button type="button" class="text-link" id="rsvpResetBtn">Hantar satu lagi</button>
             </div>
           </div>
         </section>
@@ -763,76 +549,29 @@
             aria-hidden="true"
           />
 
-          <div class="slide-content wishes-layout">
-            <span class="section-eyebrow reveal">Doa &amp; Kata-Kata</span>
-            <h2 class="section-title reveal delay-1">Ucapan &amp; Hubungi</h2>
-            <img
-              src="assets/divider.svg"
-              alt=""
-              class="ornament-divider-sm reveal delay-1"
-              aria-hidden="true"
-            />
+          <div class="slide-content print-page">
+            <img src="assets/sprig.png" alt="" class="print-sprig reveal" aria-hidden="true" />
+            <h2 class="print-title reveal">Ucapan &amp; Hubungi</h2>
 
-            <!-- Islamic Blessing Quote -->
-            <blockquote class="doa-quote reveal delay-2">
-              <p class="doa-text">
-                “Ya Allah, berkatilah majlis perkahwinan ini, limpahkanlah
-                rahmat dan kasih sayang kepada kedua-dua mempelai serta
-                kekalkanlah jodoh mereka hingga ke syurga.”
-              </p>
-              <cite>— Aamiin Ya Rabbal Alamin</cite>
-            </blockquote>
+            <!-- One guest wish at a time: fades by itself, or swipe / use the arrows -->
+            <div class="wish reveal delay-1" id="wish">
+              <button type="button" class="wish-arrow" id="wishPrev" aria-label="Ucapan sebelumnya">‹</button>
+              <div class="wish-quote" id="wishQuote">
+                <p class="wish-text" id="wishText"></p>
+                <p class="wish-from" id="wishFrom"></p>
+              </div>
+              <button type="button" class="wish-arrow" id="wishNext" aria-label="Ucapan seterusnya">›</button>
+            </div>
+            <button type="button" class="text-link reveal delay-1" data-goto="slide-rsvp">Tulis ucapan</button>
 
-            <!-- Guest Wishes Feed -->
-            <div class="wishes-box paper-card reveal delay-2">
-              <div class="wishes-head">
-                <span>Ucapan Tetamu</span>
-                <span class="wishes-count" id="wishesCount">0</span>
-              </div>
-              <div class="wishes-list" id="wishesList">
-                <!-- Populated dynamically -->
-              </div>
-              <form class="quick-wish-form" id="quickWishForm">
-                <input
-                  type="text"
-                  id="quickWishName"
-                  placeholder="Nama anda"
-                  required
-                />
-                <div class="quick-wish-row">
-                  <input
-                    type="text"
-                    id="quickWishMsg"
-                    placeholder="Tulis ucapan ringkas..."
-                    required
-                  />
-                  <button type="submit" class="send-chip" aria-label="Hantar ucapan">
-                    Hantar
-                  </button>
-                </div>
-              </form>
+            <div class="contacts reveal delay-2" id="contactsColumns">
+              <!-- Populated from config.js -->
             </div>
 
-            <!-- Family Contacts (2-Column Stationery Layout matching updated mock PDF) -->
-            <div class="contacts-wrap paper-card reveal delay-3">
-              <p class="contacts-title">HUBUNGI</p>
-              <div class="contacts-columns" id="contactsColumns">
-                <!-- Populated from config.js with vertical diamond divider -->
-              </div>
-            </div>
-
-            <footer class="card-footer reveal delay-4">
+            <footer class="card-footer reveal delay-3">
               <p class="footer-names">Aizat &amp; Amira</p>
-              <p class="footer-tag" data-bind="hashtag">#AizatAmira2027</p>
-              <div class="footer-actions">
-                <button type="button" class="footer-link-btn" id="shareCardBtn">
-                  Kongsi Kad
-                </button>
-                <span class="footer-dot" aria-hidden="true">•</span>
-                <button type="button" class="footer-link-btn" data-goto="slide-utama">
-                  Kembali ke Atas ↑
-                </button>
-              </div>
+              <p class="footer-tag" data-bind="hashtag">#LOML</p>
+              <button type="button" class="text-link" id="shareCardBtn">Kongsi kad</button>
             </footer>
           </div>
         </section>

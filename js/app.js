@@ -49,7 +49,7 @@
       displayTimeShort: CFG.displayTimeShort,
       displayTimeFull: CFG.displayTimeFull,
       venueName: CFG.venueName,
-      venueAddress: CFG.venueAddress,
+      venueArea: CFG.venueArea,
       dressCode: CFG.dressCode,
       hashtag: CFG.hashtag,
     };
@@ -74,23 +74,23 @@
     renderHosts("hostsGroup1", CFG.hostsGroup1);
     renderHosts("hostsGroup2", CFG.hostsGroup2);
 
-    // Itinerary timeline
-    const tlList = document.getElementById("timelineList");
-    tlList.innerHTML = "";
-    CFG.itinerary.forEach((item) => {
+    // Programme (Atur Cara)
+    const programmeList = document.getElementById("programmeList");
+    programmeList.innerHTML = "";
+    CFG.itinerary.forEach((item, i) => {
       const li = document.createElement("li");
-      li.className = "timeline-item";
+      li.className = `programme-item reveal delay-${Math.min(i + 1, 4)}`;
       li.innerHTML = `
-        <span class="tl-time">${escapeHtml(item.time)}</span>
-        <p class="tl-title">${escapeHtml(item.title)}</p>
-        <p class="tl-desc">${escapeHtml(item.desc)}</p>
+        <span class="programme-time">${escapeHtml(item.time)}</span>
+        <span class="programme-name">${escapeHtml(item.title)}</span>
       `;
-      tlList.appendChild(li);
+      programmeList.appendChild(li);
     });
 
     // Map & navigation links
     document.getElementById("mapIframe").src = CFG.mapEmbedUrl;
     document.getElementById("googleMapsBtn").href = CFG.googleMapsUrl;
+    document.getElementById("mapLink").href = CFG.googleMapsUrl;
     document.getElementById("wazeBtn").href = CFG.wazeUrl;
 
     // Gift / Salam Kaut
@@ -121,78 +121,32 @@
 
   function renderContactsTwoCol() {
     const wrap = document.getElementById("contactsColumns");
-    if (!wrap) return;
-    wrap.innerHTML = "";
-
     const data = CFG.contactsBySide;
-    if (!data) return;
+    if (!wrap || !data) return;
 
-    const buildCol = (title, items) => {
-      const col = document.createElement("div");
-      col.className = "contact-col";
-      const heading = document.createElement("p");
-      heading.className = "contact-col-title";
-      heading.textContent = title;
-      col.appendChild(heading);
+    const buildCol = (title, items) => `
+      <div class="contact-side">
+        <h3>${escapeHtml(title)}</h3>
+        ${(items || [])
+          .filter((c) => c.phoneRaw)
+          .map((c) => {
+            const waText = encodeURIComponent(
+              `Assalamualaikum ${c.name}, saya ingin bertanya mengenai majlis perkahwinan ${CFG.shortNames.groom} & ${CFG.shortNames.bride}.`
+            );
+            const phone = escapeAttr(c.phoneRaw);
+            const name = escapeAttr(c.name);
+            return `
+              <div class="contact-entry">
+                <span class="contact-name">${escapeHtml(c.name)}</span>
+                <a href="tel:+${phone}" class="contact-number" aria-label="Telefon ${name}">${escapeHtml(c.phoneDisplay)}</a>
+                <a href="https://wa.me/${phone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="WhatsApp ${name}">WhatsApp</a>
+              </div>`;
+          })
+          .join("")}
+      </div>`;
 
-      (items || []).forEach((c) => {
-        const hasPhone = Boolean(c.phoneRaw && c.phoneRaw.trim());
-        const item = document.createElement("div");
-        item.className = "contact-person" + (hasPhone ? "" : " is-placeholder");
-
-        const phoneSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 4.5h3l1.4 3.7-2 1.4a13.2 13.2 0 0 0 5.2 5.2l1.4-2 3.7 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.8 6.7a2 2 0 0 1 2-2.2Z" fill="currentColor"/></svg>`;
-        const waSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.2 8.2 0 0 1-12.3 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-
-        if (hasPhone) {
-          const waText = encodeURIComponent(
-            `Assalamualaikum ${c.name}, saya ingin bertanya mengenai majlis perkahwinan ${CFG.shortNames.groom} & ${CFG.shortNames.bride}.`
-          );
-          item.innerHTML = `
-            <a href="tel:${escapeAttr(c.phoneRaw)}" class="espresso-phone-btn" aria-label="Telefon ${escapeAttr(c.name)}" title="Telefon">
-              ${phoneSvg}
-            </a>
-            <div class="contact-person-meta">
-              <a href="tel:${escapeAttr(c.phoneRaw)}" class="contact-phone-num">${escapeHtml(c.phoneDisplay)}</a>
-              <span class="contact-person-name">${escapeHtml(c.name)}</span>
-              <a href="https://wa.me/${escapeAttr(c.phoneRaw)}?text=${waText}" target="_blank" rel="noopener noreferrer" class="contact-wa-link">
-                ${waSvg}<span>WhatsApp</span>
-              </a>
-            </div>
-          `;
-        } else {
-          item.innerHTML = `
-            <span class="espresso-phone-btn muted" aria-hidden="true">
-              ${phoneSvg}
-            </span>
-            <div class="contact-person-meta">
-              <span class="contact-phone-num">${escapeHtml(c.name)}</span>
-              <span class="contact-person-name">${escapeHtml(c.phoneDisplay)}</span>
-            </div>
-          `;
-        }
-        col.appendChild(item);
-      });
-      return col;
-    };
-
-    const divider = document.createElement("div");
-    divider.className = "vertical-ornament";
-    divider.setAttribute("aria-hidden", "true");
-    divider.innerHTML = `
-      <span class="vo-diamond-tip"></span>
-      <span class="vo-line"></span>
-      <span class="vo-cluster">
-        <span class="vo-d sm"></span>
-        <span class="vo-d lg"></span>
-        <span class="vo-d sm"></span>
-      </span>
-      <span class="vo-line"></span>
-      <span class="vo-diamond-tip"></span>
-    `;
-
-    wrap.appendChild(buildCol(data.groomTitle, data.groom));
-    wrap.appendChild(divider);
-    wrap.appendChild(buildCol(data.brideTitle, data.bride));
+    wrap.innerHTML =
+      buildCol(data.groomTitle, data.groom) + buildCol(data.brideTitle, data.bride);
   }
 
   function renderHosts(containerId, names) {
@@ -214,13 +168,12 @@
   }
 
   // ------------------------------------------------------------------
-  // 3. Calendar Grid & Save to Calendar (.ics + Google Calendar)
+  // 3. Calendar Grid & Save to Google Calendar
   // ------------------------------------------------------------------
   function buildCalendar() {
-    const eventDate = new Date(CFG.eventDateISO);
-    const year = eventDate.getFullYear();
-    const month = eventDate.getMonth(); // 5 = June
-    const targetDay = eventDate.getDate();
+    // Read the date as written, so guests overseas see the same day
+    const [year, monthNo, targetDay] = CFG.eventDateISO.slice(0, 10).split("-").map(Number);
+    const month = monthNo - 1;
 
     const firstWeekday = new Date(year, month, 1).getDay(); // 0=Sun
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -239,6 +192,11 @@
       cell.className = "cal-day" + (d === targetDay ? " wedding-day" : "");
       cell.textContent = String(d);
       if (d === targetDay) {
+        // A pen-drawn ring around the day
+        cell.insertAdjacentHTML(
+          "beforeend",
+          `<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M30 4.5C17 1.5 4.500 9 4 21.500 3.500 34 14.500 41 26 40 37.500 39 45 31 44.500 20.500 44 10 34.500 4 23.500 5 18 5.500 13 8 10 11.500"/></svg>`
+        );
         cell.setAttribute("aria-label", `${d} Jun ${year} - Hari Majlis`);
       }
       calDays.appendChild(cell);
@@ -255,37 +213,6 @@
     document.getElementById(
       "googleCalBtn"
     ).href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startUtc}/${endUtc}&details=${details}&location=${location}`;
-
-    // Apple / Outlook .ics download
-    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//AizatAmira//WalimatulUrus//MS",
-        "CALSCALE:GREGORIAN",
-        "BEGIN:VEVENT",
-        `UID:${startUtc}@aizat-amira-2027`,
-        `DTSTAMP:${toUtcStamp(new Date())}`,
-        `DTSTART:${startUtc}`,
-        `DTEND:${endUtc}`,
-        `SUMMARY:${CFG.title}: ${CFG.shortNames.groom} & ${CFG.shortNames.bride}`,
-        `DESCRIPTION:${CFG.calendarDescription}`,
-        `LOCATION:${CFG.venueAddress}`,
-        "END:VEVENT",
-        "END:VCALENDAR",
-      ].join("\r\n");
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "walimatul-urus-aizat-amira.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Fail kalendar dimuat turun");
-    });
   }
 
   function toUtcStamp(date) {
@@ -297,18 +224,15 @@
   // ------------------------------------------------------------------
   function startCountdown() {
     const target = new Date(CFG.eventDateISO).getTime();
+    const elBox = document.getElementById("countdown");
     const elDays = document.getElementById("cdDays");
-    const elHours = document.getElementById("cdHours");
-    const elMins = document.getElementById("cdMins");
-    const elSecs = document.getElementById("cdSecs");
+    const elRest = document.getElementById("cdRest");
 
     function tick() {
       const diff = target - Date.now();
       if (diff <= 0) {
-        elDays.textContent = "00";
-        elHours.textContent = "00";
-        elMins.textContent = "00";
-        elSecs.textContent = "00";
+        elBox.hidden = true;
+        elRest.textContent = "Hari yang dinanti telah tiba";
         return;
       }
       const d = Math.floor(diff / 86400000);
@@ -316,10 +240,8 @@
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
 
-      elDays.textContent = String(d).padStart(2, "0");
-      elHours.textContent = String(h).padStart(2, "0");
-      elMins.textContent = String(m).padStart(2, "0");
-      elSecs.textContent = String(s).padStart(2, "0");
+      elDays.textContent = String(d);
+      elRest.textContent = `${h} jam, ${m} minit, ${s} saat`;
     }
 
     tick();
@@ -368,7 +290,8 @@
           }
         });
       },
-      { root: slidesViewport, threshold: 0.55 }
+      // The slide crossing the middle of the screen is active, however tall it is
+      { root: slidesViewport, rootMargin: "-50% 0px -50% 0px", threshold: 0 }
     );
 
     slides.forEach((s) => observer.observe(s));
@@ -392,6 +315,19 @@
       const tag = (e.target && e.target.tagName) || "";
       if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
 
+      // On a slide taller than the screen, scroll through it before moving on
+      const view = slidesViewport.getBoundingClientRect();
+      const now = slides[activeSlideIndex].getBoundingClientRect();
+      const down = e.key === "ArrowDown" || e.key === "PageDown";
+      const up = e.key === "ArrowUp" || e.key === "PageUp";
+      const hidden = down ? now.bottom - view.bottom : up ? view.top - now.top : 0;
+      if (hidden > 4) {
+        e.preventDefault();
+        const step = Math.min(hidden, view.height * 0.7);
+        slidesViewport.scrollBy({ top: down ? step : -step, behavior: "smooth" });
+        return;
+      }
+
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
         const next = Math.min(slides.length - 1, activeSlideIndex + 1);
@@ -402,6 +338,17 @@
         slides[prev].scrollIntoView({ behavior: "smooth" });
       }
     });
+  }
+
+  // On phones the keyboard pushes the bottom bar up over the form, so hide the bar while typing
+  function setupTyping() {
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const isField = (el) =>
+      el instanceof Element && el.matches("textarea, input:not([type=radio])");
+    cardShell.addEventListener("focusin", (e) =>
+      cardShell.classList.toggle("is-typing", isField(e.target))
+    );
+    cardShell.addEventListener("focusout", () => cardShell.classList.remove("is-typing"));
   }
 
   function goToSlide(id) {
@@ -491,43 +438,90 @@
 
     let pax = 1;
 
-    function updateStats() {
-      const rsvps = readJson(STORAGE_KEY_RSVP, []);
-      let attending = 0;
-      let totalGuests = 0;
-      let declined = 0;
-      rsvps.forEach((r) => {
-        if (r.status === "Hadir") {
-          attending += 1;
-          totalGuests += Number(r.pax || 1);
-        } else {
-          declined += 1;
-        }
-      });
-      document.getElementById("statAttending").textContent = String(attending);
-      document.getElementById("statGuests").textContent = String(totalGuests);
-      document.getElementById("statDeclined").textContent = String(declined);
+    // Wishes: one at a time. They fade by themselves; guests can also swipe or use the arrows
+    const wishBox = document.getElementById("wish");
+    const wishQuote = document.getElementById("wishQuote");
+    const wishText = document.getElementById("wishText");
+    const wishFrom = document.getElementById("wishFrom");
+    const WISH_EVERY = 7000;
+    const WISH_FADE = 300;
+    let wishes = [];
+    let wishIndex = 0;
+    let wishTimer = null;
+    let wishSwap = null;
+
+    function showWish(i) {
+      const w = wishes[i];
+      wishBox.hidden = !w;
+      wishBox.classList.toggle("is-single", wishes.length < 2);
+      if (!w) return;
+      wishIndex = i;
+      wishText.textContent = w.message;
+      wishFrom.textContent = w.name;
+    }
+
+    function placeWish(x, opacity, animate) {
+      wishQuote.style.transition = animate ? "" : "none";
+      wishQuote.style.transform = x ? `translateX(${x}px)` : "";
+      wishQuote.style.opacity = opacity === 1 ? "" : String(opacity);
+    }
+
+    // step: 1 next, -1 previous. slide: how far it moves sideways (0 = fade only)
+    function changeWish(step, slide) {
+      if (wishes.length < 2) return;
+      clearTimeout(wishSwap);
+      placeWish(-step * slide, 0, true);
+      wishSwap = setTimeout(() => {
+        showWish((wishIndex + step + wishes.length) % wishes.length);
+        placeWish(step * slide, 0, false);
+        void wishQuote.offsetWidth; // apply the start position before animating in
+        placeWish(0, 1, true);
+      }, WISH_FADE);
+      restartWishTimer();
+    }
+
+    function restartWishTimer() {
+      clearInterval(wishTimer);
+      wishTimer = setInterval(() => changeWish(1, 0), WISH_EVERY);
     }
 
     function renderWishes() {
-      const stored = readJson(STORAGE_KEY_WISHES, []);
-      const all = [...stored, ...(CFG.starterWishes || [])];
-      const list = document.getElementById("wishesList");
-      document.getElementById("wishesCount").textContent = String(all.length);
-      list.innerHTML = "";
-      all.forEach((w) => {
-        const div = document.createElement("div");
-        div.className = "wish-item";
-        div.innerHTML = `
-          <div class="wish-meta">
-            <span class="wish-author">${escapeHtml(w.name)}</span>
-            ${w.status ? `<span class="wish-badge">${escapeHtml(w.status)}</span>` : ""}
-          </div>
-          <p class="wish-msg">${escapeHtml(w.message)}</p>
-        `;
-        list.appendChild(div);
-      });
+      clearTimeout(wishSwap);
+      wishes = [...readJson(STORAGE_KEY_WISHES, []), ...(CFG.starterWishes || [])];
+      showWish(0);
+      placeWish(0, 1, false);
+      restartWishTimer();
     }
+
+    document.getElementById("wishPrev").addEventListener("click", () => changeWish(-1, 60));
+    document.getElementById("wishNext").addEventListener("click", () => changeWish(1, 60));
+
+    // Sideways swipe. CSS touch-action leaves up/down swipes to the page itself
+    let dragFrom = null;
+    wishQuote.addEventListener("pointerdown", (e) => {
+      if (wishes.length < 2 || !e.isPrimary || e.button !== 0) return;
+      dragFrom = e.clientX;
+      clearInterval(wishTimer);
+      wishQuote.setPointerCapture(e.pointerId);
+    });
+    wishQuote.addEventListener("pointermove", (e) => {
+      if (dragFrom === null) return;
+      const dx = e.clientX - dragFrom;
+      placeWish(dx, Math.max(0.25, 1 - Math.abs(dx) / 260), false);
+    });
+    const endDrag = (e) => {
+      if (dragFrom === null) return;
+      const dx = e.clientX - dragFrom;
+      dragFrom = null;
+      if (e.type === "pointerup" && Math.abs(dx) > 40) {
+        changeWish(dx < 0 ? 1 : -1, Math.max(60, Math.abs(dx)));
+      } else {
+        placeWish(0, 1, true);
+        restartWishTimer();
+      }
+    };
+    wishQuote.addEventListener("pointerup", endDrag);
+    wishQuote.addEventListener("pointercancel", endDrag);
 
     // Toggle pax field based on attendance
     form.querySelectorAll('input[name="status"]').forEach((radio) => {
@@ -556,7 +550,7 @@
       const wish = document.getElementById("rsvpWish").value.trim();
 
       if (!name) {
-        showToast("Sila masukkan nama penuh anda.");
+        showToast("Sila masukkan nama anda.");
         document.getElementById("rsvpName").focus();
         return;
       }
@@ -596,14 +590,13 @@
         }
       }
 
-      updateStats();
       form.hidden = true;
       successBox.hidden = false;
       successText.textContent =
         status === "Hadir"
           ? `Pengesahan kehadiran bagi ${name} (${pax} tetamu) telah direkodkan. Kami tidak sabar meraikan hari bahagia bersama anda!`
           : `Terima kasih ${name} atas maklum balas anda. Doa restu anda tetap amat kami hargai.`;
-      showToast("RSVP berjaya dihantar!");
+      showToast("Terima kasih!");
     });
 
     resetBtn.addEventListener("click", () => {
@@ -615,27 +608,6 @@
       form.hidden = false;
     });
 
-    // Quick wish form in Slide 8
-    document
-      .getElementById("quickWishForm")
-      .addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nameEl = document.getElementById("quickWishName");
-        const msgEl = document.getElementById("quickWishMsg");
-        const name = nameEl.value.trim();
-        const message = msgEl.value.trim();
-        if (!name || !message) return;
-
-        const wishes = readJson(STORAGE_KEY_WISHES, []);
-        wishes.unshift({ name, message, status: "Ucapan", time: "Baru sahaja" });
-        writeJson(STORAGE_KEY_WISHES, wishes);
-        renderWishes();
-        nameEl.value = "";
-        msgEl.value = "";
-        showToast("Ucapan anda telah ditambah!");
-      });
-
-    updateStats();
     renderWishes();
   }
 
@@ -847,6 +819,7 @@
   buildCalendar();
   startCountdown();
   setupSlides();
+  setupTyping();
   setupCopyButtons();
   setupRsvpAndWishes();
   startPetals();

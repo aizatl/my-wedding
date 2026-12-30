@@ -12,16 +12,16 @@ window.WEDDING_CONFIG = {
     bride: "Amira",
   },
   fullNames: {
-    groom: "Muhammad Aizat bin Nasir",
+    groom: "Muhamad Aizat bin Nasir",
     bride: "Nur Amira Izzaty binti Mohamad",
   },
-  hashtag: "#AizatAmira2027",
+  hashtag: "#LOML",
 
   // Hosts (exact wording from wedding mock.pdf)
   hostsGroup1: ["Haji Nasir bin Nayan", "Hajah Suraya binti Mahamood"],
   hostsGroup2: ["Hajah Fadzilah binti Senawi", "Keluarga"],
   greeting:
-    "Dengan penuh kesyukuran dan seikhlas hati kami menjemput Dato/Datin/Tuan/Puan/Encik/Cik bagi meraikan majlis perkahwinan anakanda kami",
+    "Dengan penuh kesyukuran dan seikhlas hati kami menjemput Dato/Datin/Tuan/Puan/Encik/Cik sekeluarga bagi meraikan majlis perkahwinan anakanda kami",
 
   // Event Date & Time (Malaysia Time, UTC+8)
   eventDateISO: "2027-06-05T11:00:00+08:00",
@@ -34,6 +34,7 @@ window.WEDDING_CONFIG = {
 
   // Venue & Navigation
   venueName: "Dewan Telekom, Taiping",
+  venueArea: "Perak, Malaysia",
   venueAddress: "Dewan Telekom, Taiping, Perak, Malaysia",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Dewan+Telekom+Taiping+Perak",
@@ -42,29 +43,25 @@ window.WEDDING_CONFIG = {
     "https://maps.google.com/maps?q=Dewan%20Telekom%20Taiping%20Perak&t=&z=15&ie=UTF8&iwloc=&output=embed",
 
   // Dress Code (optional note shown gently in itinerary)
-  dressCode: "Bebas & Sopan (Tema Neutral / Krim / Coklat Lembut)",
+  dressCode: "Bebas & Sopan",
 
-  // Atur Cara Majlis (Editable itinerary — placeholder times based on 12:00–16:00)
+  // Atur Cara Majlis (editable itinerary)
   itinerary: [
     {
-      time: "12:00 tgh hari",
+      time: "11:00 pagi",
       title: "Ketibaan Tetamu & Jamuan Makan",
-      desc: "Kehadiran para tetamu dialu-alukan sambil menikmati juadah yang disediakan.",
     },
     {
-      time: "01:30 petang",
+      time: "12:00 tgh hari",
       title: "Ketibaan Pengantin",
-      desc: "Perarakan masuk pasangan mempelai ke dewan utama.",
     },
     {
-      time: "02:00 petang",
+      time: "01:20 petang",
       title: "Bacaan Doa & Sesi Bergambar",
-      desc: "Majlis diteruskan dengan bacaan doa selamat serta sesi fotografi bersama keluarga.",
     },
     {
       time: "04:00 petang",
       title: "Majlis Bersurai",
-      desc: "Terima kasih atas kehadiran, doa, dan restu anda semua.",
     },
   ],
 
@@ -74,7 +71,7 @@ window.WEDDING_CONFIG = {
     note: "Doa restu anda adalah hadiah paling bermakna buat kami. Bagi yang berhasrat menghulurkan sumbangan tanda ingatan, boleh berbuat demikian melalui maklumat di bawah.",
     qrImagePath: "", // e.g. "assets/duitnow-qr.png" — leave empty to show styled placeholder
     bankName: "Nama Bank (Sila Kemaskini)",
-    accountHolder: "Muhammad Aizat / Nur Amira",
+    accountHolder: "Muhamad Aizat / Nur Amira",
     accountNumber: "XXXX XXXX XXXX",
   },
 
@@ -83,10 +80,16 @@ window.WEDDING_CONFIG = {
     groomTitle: "Pihak Pengantin Lelaki",
     groom: [
       {
-        name: "Sila Kemaskini",
-        role: "Wakil Lelaki",
-        phoneDisplay: "Nombor belum diisi",
-        phoneRaw: "", // e.g. "60123456789"
+        name: "Ibu",
+        role: "Ibu Pengantin Lelaki",
+        phoneDisplay: "019-414 7481",
+        phoneRaw: "60194147481",
+      },
+      {
+        name: "Abang",
+        role: "Abang Pengantin Lelaki",
+        phoneDisplay: "019-523 1154",
+        phoneRaw: "60195231154",
       },
     ],
     brideTitle: "Pihak Pengantin Perempuan",
@@ -117,7 +120,7 @@ window.WEDDING_CONFIG = {
 
   // Optional Calendar Description
   calendarDescription:
-    "Walimatul Urus Muhammad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
+    "Walimatul Urus Muhamad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
 
   // Sample starter wishes (shown before new guest wishes are submitted)
   starterWishes: [
