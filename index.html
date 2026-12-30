@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#eae1d7" />
+    <title>Walimatul Urus — Aizat &amp; Amira</title>
+    <meta
+      name="description"
+      content="Jemputan Walimatul Urus Muhammad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad • 05 Jun 2027 • Dewan Telekom, Taiping"
+    />
+
+    <!-- Open Graph Preview (for WhatsApp / social sharing) -->
+    <meta property="og:title" content="Walimatul Urus — Aizat & Amira" />
+    <meta
+      property="og:description"
+      content="05 Jun 2027 (Sabtu) | 12:00 - 16:00 • Dewan Telekom, Taiping"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts matching wedding mock.pdf (Lora Italic + Calligraphy Script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Desktop Backdrop -->
+    <div class="desktop-ambient" aria-hidden="true"></div>
+
+    <!-- Centered Mobile-First Card Shell -->
+    <div class="card-shell" id="cardShell">
+      <!-- Subtle Botanical Petals Canvas -->
+      <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+      <!-- ======================== -->
+      <!-- SLIDING DOOR COVER GATE  -->
+      <!-- ======================== -->
+      <div class="cover-gate" id="coverGate" role="dialog" aria-label="Buka Jemputan">
+        <div class="door door-left" aria-hidden="true">
+          <img src="assets/floral.svg" alt="" class="door-floral door-floral-left" />
+          <div class="door-edge"></div>
+        </div>
+        <div class="door door-right" aria-hidden="true">
+          <img src="assets/floral.svg" alt="" class="door-floral door-floral-right" />
+          <div class="door-edge"></div>
+        </div>
+
+        <div class="cover-center" id="coverCenter">
+          <div class="monogram-ring">
+            <span class="monogram-text">A &amp; A</span>
+          </div>
+
+          <img
+            src="assets/bismillah.svg"
+            alt="Bismillahirrahmanirrahim"
+            class="cover-bismillah"
+          />
+
+          <p class="cover-kicker" data-bind="title">Walimatul Urus</p>
+
+          <h1 class="cover-names">
+            <span data-bind="groomShort">Aizat</span>
+            <span class="cover-amp">&amp;</span>
+            <span data-bind="brideShort">Amira</span>
+          </h1>
+
+          <p class="cover-date">
+            <span data-bind="displayDateFull">05 Jun 2027</span>
+            <span class="dot-sep">•</span>
+            <span data-bind="displayDay">Sabtu</span>
+          </p>
+
+          <div class="guest-greeting" id="guestGreeting" hidden>
+            <span class="guest-label">Kepada yang dihormati,</span>
+            <span class="guest-name" id="guestNameDisplay"></span>
+          </div>
+
+          <button type="button" class="open-btn" id="openCardBtn">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+              <path
+                d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="m5 7 7 5.5L19 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Buka Jemputan</span>
+          </button>
+
+          <p class="cover-hint">Tekan untuk membuka kad digital</p>
+        </div>
+      </div>
+
+      <!-- ======================== -->
+      <!-- TOP FLOATING CONTROLS    -->
+      <!-- ======================== -->
+      <header class="floating-top" id="floatingTop">
+        <span class="slide-badge" id="slideBadge">1 / 8</span>
+        <button
+          type="button"
+          class="music-btn"
+          id="musicToggleBtn"
+          aria-label="Pasang atau hentikan muzik latar"
+          title="Muzik Latar"
+        >
+          <span class="vinyl-disc" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="music-icon">
+              <path
+                d="M9 18V6l10-2v12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </span>
+          <span class="music-slash" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <!-- ======================== -->
+      <!-- RIGHT SLIDE DOT RAIL     -->
+      <!-- ======================== -->
+      <nav class="slide-rail" id="slideRail" aria-label="Navigasi slaid">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <!-- ======================== -->
+      <!-- MAIN SLIDING DECK        -->
+      <!-- ======================== -->
+      <main class="slides-viewport" id="slidesViewport">
+        <!-- SLIDE 1: COVER / UTAMA (Homage to wedding mock.pdf Page 1) -->
+        <section
+          class="slide slide-cover"
+          id="slide-utama"
+          data-index="0"
+          data-label="Utama"
+          data-nav="utama"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-cover-tr"
+            aria-hidden="true"
+          />
+
+          <div class="cover-hands" aria-hidden="true">
+            <img
+              src="assets/groom-hand.png"
+              alt=""
+              class="hand-img hand-groom"
+            />
+            <img
+              src="assets/bride-hand.png"
+              alt=""
+              class="hand-img hand-bride"
+            />
+          </div>
+
+          <div class="slide-content cover-typography">
+            <img
+              src="assets/bismillah.svg"
+              alt="Bismillahirrahmanirrahim"
+              class="bismillah-img reveal"
+            />
+
+            <p class="hero-kicker reveal delay-1" data-bind="title">
+              Walimatul Urus
+            </p>
+
+            <h2 class="hero-names reveal delay-2">
+              <span class="script-name" data-bind="groomShort">Aizat</span>
+              <span class="hero-amp">&amp;</span>
+              <span class="script-name" data-bind="brideShort">Amira</span>
+            </h2>
+
+            <div class="hero-datetime reveal delay-3">
+              <span data-bind="displayDateShort">05.06.2027</span>
+              <span class="v-pipe" aria-hidden="true"></span>
+              <span data-bind="displayTimeShort">12:00 - 16:00</span>
+            </div>
+
+            <p class="hero-venue reveal delay-4" data-bind="venueName">
+              Dewan Telekom, Taiping
+            </p>
+
+            <button
+              type="button"
+              class="swipe-cue reveal delay-5"
+              data-goto="slide-jemputan"
+              aria-label="Leret ke slaid seterusnya"
+            >
+              <span>Leret ke atas</span>
+              <svg viewBox="0 0 24 24" class="chevron-icon" aria-hidden="true">
+                <path
+                  d="m6 9 6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: JEMPUTAN (Homage to wedding mock.pdf Page 2) -->
+        <section
+          class="slide slide-invitation"
+          id="slide-jemputan"
+          data-index="1"
+          data-label="Jemputan"
+          data-nav="utama"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-inv-tr"
+            aria-hidden="true"
+          />
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-inv-bl"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content inv-content">
+            <img
+              src="assets/bismillah.svg"
+              alt="Bismillahirrahmanirrahim"
+              class="bismillah-sm reveal"
+            />
+
+            <div class="hosts-block reveal delay-1" id="hostsGroup1">
+              <!-- Populated from config.js -->
+            </div>
+
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <div class="hosts-block reveal delay-2" id="hostsGroup2">
+              <!-- Populated from config.js -->
+            </div>
+
+            <p class="inv-greeting reveal delay-2" data-bind="greeting">
+              Dengan penuh kesyukuran dan seikhlas hati kami menjemput
+              Dato/Datin/Tuan/Puan/Encik/Cik bagi meraikan majlis perkahwinan
+              anakanda kami
+            </p>
+
+            <div class="couple-full reveal delay-3">
+              <p class="couple-fullname" data-bind="groomFull">
+                Muhammad Aizat bin Nasir
+              </p>
+              <img
+                src="assets/ampersand.svg"
+                alt="&"
+                class="ornate-amp"
+              />
+              <p class="couple-fullname" data-bind="brideFull">
+                Nur Amira Izzaty binti Mohamad
+              </p>
+            </div>
+
+            <div class="inv-details reveal delay-4">
+              <p class="inv-date" data-bind="displayDateFull">05 Jun 2027</p>
+              <p class="inv-prep">di</p>
+              <p class="inv-place" data-bind="venueName">Dewan Telekom, Taiping</p>
+              <p class="inv-prep">pada</p>
+              <p class="inv-time" data-bind="displayTimeFull">
+                12:00 tgh hari - 04:00 petang
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: TARIKH & COUNTDOWN -->
+        <section
+          class="slide slide-date"
+          id="slide-kalendar"
+          data-index="2"
+          data-label="Kalendar"
+          data-nav="kalendar"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-tl"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content">
+            <span class="section-eyebrow reveal">Simpan Tarikh</span>
+            <h2 class="section-title reveal delay-1">Menghitung Hari</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <!-- Live Countdown -->
+            <div class="countdown-grid reveal delay-2" id="countdownGrid" aria-live="polite">
+              <div class="cd-box">
+                <span class="cd-num" id="cdDays">00</span>
+                <span class="cd-label">Hari</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cdHours">00</span>
+                <span class="cd-label">Jam</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cdMins">00</span>
+                <span class="cd-label">Minit</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cdSecs">00</span>
+                <span class="cd-label">Saat</span>
+              </div>
+            </div>
+
+            <!-- Mini June 2027 Calendar -->
+            <div class="paper-card calendar-card reveal delay-3">
+              <div class="cal-header">
+                <span class="cal-month">Jun 2027</span>
+                <span class="cal-tag">Sabtu, 05 Jun</span>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Aha</span>
+                <span>Isn</span>
+                <span>Sel</span>
+                <span>Rab</span>
+                <span>Kha</span>
+                <span>Jum</span>
+                <span>Sab</span>
+              </div>
+              <div class="cal-days" id="calDays">
+                <!-- Populated dynamically for June 2027 -->
+              </div>
+            </div>
+
+            <!-- Add to Calendar Actions -->
+            <div class="action-row reveal delay-4">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn pill-primary"
+                id="googleCalBtn"
+              >
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <rect
+                    x="3.5"
+                    y="5"
+                    width="17"
+                    height="15.5"
+                    rx="2.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M8 3.5v3M16 3.5v3M3.5 9.5h17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span>Google Calendar</span>
+              </a>
+              <button
+                type="button"
+                class="pill-btn pill-outline"
+                id="downloadIcsBtn"
+              >
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <path
+                    d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Apple / .ics</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: ATUR CARA MAJLIS -->
+        <section
+          class="slide slide-itinerary"
+          id="slide-aturcara"
+          data-index="3"
+          data-label="Atur Cara"
+          data-nav="kalendar"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-br"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content">
+            <span class="section-eyebrow reveal">Tentatif Majlis</span>
+            <h2 class="section-title reveal delay-1">Atur Cara</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <div class="paper-card timeline-card reveal delay-2">
+              <ol class="timeline" id="timelineList">
+                <!-- Populated from config.js -->
+              </ol>
+            </div>
+
+            <div class="dresscode-note reveal delay-3">
+              <span class="dresscode-label">Kod Pakaian</span>
+              <p class="dresscode-text" data-bind="dressCode">
+                Bebas &amp; Sopan (Tema Neutral / Krim / Coklat Lembut)
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: LOKASI & NAVIGASI -->
+        <section
+          class="slide slide-location"
+          id="slide-lokasi"
+          data-index="4"
+          data-label="Lokasi"
+          data-nav="lokasi"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-tr"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content">
+            <span class="section-eyebrow reveal">Petunjuk Arah</span>
+            <h2 class="section-title reveal delay-1">Lokasi Majlis</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <div class="paper-card map-card reveal delay-2">
+              <div class="map-frame">
+                <iframe
+                  id="mapIframe"
+                  title="Peta Dewan Telekom, Taiping"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="venue-meta">
+                <p class="venue-title" data-bind="venueName">
+                  Dewan Telekom, Taiping
+                </p>
+                <p class="venue-addr" data-bind="venueAddress">
+                  Dewan Telekom, Taiping, Perak, Malaysia
+                </p>
+                <button
+                  type="button"
+                  class="copy-inline-btn"
+                  id="copyAddressBtn"
+                >
+                  <svg viewBox="0 0 24 24" class="mini-icon" aria-hidden="true">
+                    <rect
+                      x="9"
+                      y="9"
+                      width="11"
+                      height="11"
+                      rx="2"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M5 15V6a2 2 0 0 1 2-2h9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>Salin Alamat</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="action-row reveal delay-3">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn pill-primary"
+                id="googleMapsBtn"
+              >
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <path
+                    d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <span>Google Maps</span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn pill-outline"
+                id="wazeBtn"
+              >
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <path
+                    d="m3.5 11.5 17-7-7 17-2.7-7.3-7.3-2.7Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Waze</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: SALAM KAUT / HADIAH -->
+        <section
+          class="slide slide-gift"
+          id="slide-hadiah"
+          data-index="5"
+          data-label="Hadiah"
+          data-nav="hadiah"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-bl"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content">
+            <span class="section-eyebrow reveal">Tanda Ingatan</span>
+            <h2 class="section-title reveal delay-1">Salam Kaut</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <p class="gift-note reveal delay-2" id="giftNote"></p>
+
+            <div class="paper-card gift-card reveal delay-3">
+              <!-- Expandable/Reveal toggle for thoughtful presentation -->
+              <div class="gift-qr-wrap" id="giftQrWrap">
+                <!-- Populated dynamically: either real QR image or clean placeholder -->
+              </div>
+
+              <div class="bank-details">
+                <div class="bank-row">
+                  <span class="bank-label">Bank</span>
+                  <span class="bank-val" id="bankName"></span>
+                </div>
+                <div class="bank-row">
+                  <span class="bank-label">Nama Akaun</span>
+                  <span class="bank-val" id="accountHolder"></span>
+                </div>
+                <div class="bank-row bank-row-acc">
+                  <div>
+                    <span class="bank-label">No. Akaun</span>
+                    <span class="bank-val acc-num" id="accountNumber"></span>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-chip"
+                    id="copyAccBtn"
+                    aria-label="Salin nombor akaun"
+                  >
+                    Salin
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: RSVP (PENGESAHAN KEHADIRAN) -->
+        <section
+          class="slide slide-rsvp"
+          id="slide-rsvp"
+          data-index="6"
+          data-label="RSVP"
+          data-nav="rsvp"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-tr"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content">
+            <span class="section-eyebrow reveal">Pengesahan Kehadiran</span>
+            <h2 class="section-title reveal delay-1">RSVP</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <div class="rsvp-stats reveal delay-2" id="rsvpStats">
+              <div class="stat-pill">
+                <strong id="statAttending">0</strong>
+                <span>Hadir</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statGuests">0</strong>
+                <span>Tetamu</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statDeclined">0</strong>
+                <span>Tidak Hadir</span>
+              </div>
+            </div>
+
+            <div class="paper-card rsvp-card reveal delay-3">
+              <form id="rsvpForm" novalidate>
+                <div class="form-field">
+                  <label for="rsvpName">Nama Penuh</label>
+                  <input
+                    type="text"
+                    id="rsvpName"
+                    name="name"
+                    placeholder="Contoh: Ahmad bin Ali"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="rsvpPhone">No. Telefon</label>
+                  <input
+                    type="tel"
+                    id="rsvpPhone"
+                    name="phone"
+                    placeholder="Contoh: 012-345 6789"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <span class="field-label">Status Kehadiran</span>
+                  <div class="status-toggle" role="radiogroup" aria-label="Status Kehadiran">
+                    <label class="status-opt">
+                      <input type="radio" name="status" value="Hadir" checked />
+                      <span>Hadir</span>
+                    </label>
+                    <label class="status-opt">
+                      <input type="radio" name="status" value="Tidak Hadir" />
+                      <span>Tidak Hadir</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field" id="paxField">
+                  <span class="field-label">Bilangan Tetamu</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="paxMinus" aria-label="Kurangkan">
+                      −
+                    </button>
+                    <span class="step-val" id="paxValue">1</span>
+                    <button type="button" class="step-btn" id="paxPlus" aria-label="Tambahkan">
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="rsvpWish">Ucapan &amp; Doa (Pilihan)</label>
+                  <textarea
+                    id="rsvpWish"
+                    name="wish"
+                    rows="2"
+                    placeholder="Titipkan ucapan & doa buat pengantin..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="pill-btn pill-primary full-w">
+                  <span>Hantar Pengesahan</span>
+                </button>
+              </form>
+
+              <div class="rsvp-success" id="rsvpSuccess" hidden>
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <h3>Terima Kasih!</h3>
+                <p id="rsvpSuccessText"></p>
+                <button
+                  type="button"
+                  class="pill-btn pill-outline"
+                  id="rsvpResetBtn"
+                >
+                  Hantar RSVP Lain
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: UCAPAN, DOA & HUBUNGI -->
+        <section
+          class="slide slide-wishes"
+          id="slide-hubungi"
+          data-index="7"
+          data-label="Ucapan & Hubungi"
+          data-nav="hubungi"
+        >
+          <img
+            src="assets/floral.svg"
+            alt=""
+            class="floral-bg floral-soft-bl"
+            aria-hidden="true"
+          />
+
+          <div class="slide-content wishes-layout">
+            <span class="section-eyebrow reveal">Doa &amp; Kata-Kata</span>
+            <h2 class="section-title reveal delay-1">Ucapan &amp; Hubungi</h2>
+            <img
+              src="assets/divider.svg"
+              alt=""
+              class="ornament-divider-sm reveal delay-1"
+              aria-hidden="true"
+            />
+
+            <!-- Islamic Blessing Quote -->
+            <blockquote class="doa-quote reveal delay-2">
+              <p class="doa-text">
+                “Ya Allah, berkatilah majlis perkahwinan ini, limpahkanlah
+                rahmat dan kasih sayang kepada kedua-dua mempelai serta
+                kekalkanlah jodoh mereka hingga ke syurga.”
+              </p>
+              <cite>— Aamiin Ya Rabbal Alamin</cite>
+            </blockquote>
+
+            <!-- Guest Wishes Feed -->
+            <div class="wishes-box paper-card reveal delay-2">
+              <div class="wishes-head">
+                <span>Ucapan Tetamu</span>
+                <span class="wishes-count" id="wishesCount">0</span>
+              </div>
+              <div class="wishes-list" id="wishesList">
+                <!-- Populated dynamically -->
+              </div>
+              <form class="quick-wish-form" id="quickWishForm">
+                <input
+                  type="text"
+                  id="quickWishName"
+                  placeholder="Nama anda"
+                  required
+                />
+                <div class="quick-wish-row">
+                  <input
+                    type="text"
+                    id="quickWishMsg"
+                    placeholder="Tulis ucapan ringkas..."
+                    required
+                  />
+                  <button type="submit" class="send-chip" aria-label="Hantar ucapan">
+                    Hantar
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Family Contacts -->
+            <div class="contacts-wrap reveal delay-3">
+              <p class="contacts-title">Orang Untuk Dihubungi</p>
+              <div class="contacts-list" id="contactsList">
+                <!-- Populated from config.js -->
+              </div>
+            </div>
+
+            <footer class="card-footer reveal delay-4">
+              <p class="footer-names">Aizat &amp; Amira</p>
+              <p class="footer-tag" data-bind="hashtag">#AizatAmira2027</p>
+              <button type="button" class="back-top-btn" data-goto="slide-utama">
+                Kembali ke Atas ↑
+              </button>
+            </footer>
+          </div>
+        </section>
+      </main>
+
+      <!-- ======================== -->
+      <!-- FLOATING BOTTOM DOCK     -->
+      <!-- ======================== -->
+      <nav class="bottom-dock" id="bottomDock" aria-label="Menu utama kad">
+        <button type="button" class="dock-btn active" data-goto="slide-utama" data-nav="utama">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <path
+              d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Utama</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-goto="slide-kalendar" data-nav="kalendar">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <rect
+              x="3.5"
+              y="5"
+              width="17"
+              height="15.5"
+              rx="2.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M8 3.5v3M16 3.5v3M3.5 9.5h17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Kalendar</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-goto="slide-lokasi" data-nav="lokasi">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <path
+              d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>Lokasi</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-goto="slide-hadiah" data-nav="hadiah">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <rect
+              x="4"
+              y="9.5"
+              width="16"
+              height="10.5"
+              rx="1.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M3 7h18v2.5H3V7Zm9 0v13M12 7C10.5 3.5 6.5 4 7.5 6.5 8 7.5 10.2 7 12 7Zm0 0c1.5-3.5 5.5-3 4.5-.5-.5 1-2.7.5-4.5.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Hadiah</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-goto="slide-rsvp" data-nav="rsvp">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <path
+              d="M5 12.5 9.5 17 19 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>RSVP</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-goto="slide-hubungi" data-nav="hubungi">
+          <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
+            <path
+              d="M6.8 4.5h3l1.4 3.7-2 1.4a13.2 13.2 0 0 0 5.2 5.2l1.4-2 3.7 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.8 6.7a2 2 0 0 1 2-2.2Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Hubungi</span>
+        </button>
+      </nav>
+
+      <!-- Toast Feedback -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
