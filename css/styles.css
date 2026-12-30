@@ -661,24 +661,25 @@ body {
   /* Soft warm shadow so the ink-sketched hands sit naturally on cotton paper */
   filter: drop-shadow(0 8px 14px rgba(77, 46, 26, 0.09));
   /* Starts while the doors are still opening, so there is no empty moment. Raise 1.7s for slower, lower it for faster.
-     If you change it, keep the 1.95s animation delays below just after 0.13s + this time. */
-  transition: transform 1.7s cubic-bezier(0.4, 0.05, 0.25, 1) 0.13s, opacity 0.2s ease 0.13s;
+     If you change it, keep the 1.95s animation delays below just after 0.10s + this time. */
+  transition: transform 1.7s cubic-bezier(0.4, 0.05, 0.25, 1) 0.10s, opacity 0.2s ease 0.10s;
 }
 
+/* Sleeves run past the screen edge, so no cut shows while the hands float */
 .hand-groom {
-  left: -3px;
-  top: 29%;
-  width: 55%;
-  max-width: 242px;
+  left: -12px;
+  top: 28.5%;
+  width: calc(55% + 9px);
+  max-width: 251px;
   opacity: 0;
   transform: translateX(-100%);
 }
 
 .hand-bride {
-  right: -3px;
-  top: 1%;
-  width: 56%;
-  max-width: 246px;
+  right: -9px;
+  top: 0.5%;
+  width: calc(56% + 6px);
+  max-width: 252px;
   opacity: 0;
   transform: translateX(100%);
 }
@@ -1133,20 +1134,45 @@ body {
 }
 
 .cal-day.wedding-day {
+  z-index: 1;
   color: var(--espresso);
+  font-size: 1.2rem;
   font-weight: 600;
+}
+
+/* Soft gold wash behind the day, appearing as the ring closes */
+.cal-day.wedding-day::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 42px;
+  margin: -21px 0 0 -23px;
+  border-radius: 50%;
+  background: rgba(201, 158, 74, 0.34);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0s 0.4s, transform 0s 0.4s;
+}
+
+.slide.is-current .cal-day.wedding-day::before {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.6s ease 1.7s, transform 0.6s ease 1.7s;
 }
 
 .cal-day svg {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 42px;
-  height: 38px;
+  width: 52px;
+  height: 48px;
   transform: translate(-50%, -50%) rotate(-6deg);
   fill: none;
-  stroke: #b08a45;
-  stroke-width: 1.8;
+  stroke: #a06f1f;
+  stroke-width: 2.2;
   stroke-linecap: round;
   overflow: visible;
 }
@@ -1162,7 +1188,7 @@ body {
 .slide.is-current .cal-day path {
   stroke-dashoffset: 0;
   opacity: 1;
-  transition: stroke-dashoffset 1.3s ease 0.7s, opacity 0s 0.7s;
+  transition: stroke-dashoffset 1.7s ease 0.6s, opacity 0s 0.6s;
 }
 
 /* ==========================================================
@@ -2010,9 +2036,14 @@ body {
   .cal-day {
     height: 32px;
   }
+  .cal-day.wedding-day::before {
+    width: 40px;
+    height: 36px;
+    margin: -18px 0 0 -20px;
+  }
   .cal-day svg {
-    width: 37px;
-    height: 33px;
+    width: 45px;
+    height: 41px;
   }
   .save-pair {
     margin-top: 5px;
@@ -2059,6 +2090,10 @@ body {
   }
   .section-eyebrow {
     display: none;
+  }
+  .wish-text {
+    font-size: 0.8rem;
+    line-height: 1.4;
   }
   .gift-card {
     gap: 8px;

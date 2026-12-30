@@ -12,7 +12,7 @@ window.WEDDING_CONFIG = {
     bride: "Amira",
   },
   fullNames: {
-    groom: "Muhamad Aizat bin Nasir",
+    groom: "Muhamad Aizat bin Haji Nasir",
     bride: "Nur Amira Izzaty binti Mohamad",
   },
   hashtag: "#LOML",
@@ -81,13 +81,13 @@ window.WEDDING_CONFIG = {
     groomTitle: "Pihak Pengantin Lelaki",
     groom: [
       {
-        name: "Ibu",
+        name: "Suraya (Ibu)",
         role: "Ibu Pengantin Lelaki",
         phoneDisplay: "019-414 7481",
         phoneRaw: "60194147481",
       },
       {
-        name: "Abang",
+        name: "Aiman (Abang)",
         role: "Abang Pengantin Lelaki",
         phoneDisplay: "019-523 1154",
         phoneRaw: "60195231154",
@@ -121,7 +121,7 @@ window.WEDDING_CONFIG = {
 
   // Optional Calendar Description
   calendarDescription:
-    "Walimatul Urus Muhamad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
+    "Walimatul Urus Muhamad Aizat bin Haji Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
 
   // Sample starter wishes (shown before new guest wishes are submitted)
   starterWishes: [

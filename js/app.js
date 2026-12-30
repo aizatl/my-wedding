@@ -195,7 +195,7 @@
         // A pen-drawn ring around the day
         cell.insertAdjacentHTML(
           "beforeend",
-          `<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M30 4.5C17 1.5 4.500 9 4 21.500 3.500 34 14.500 41 26 40 37.500 39 45 31 44.500 20.500 44 10 34.500 4 23.500 5 18 5.500 13 8 10 11.500"/></svg>`
+          `<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M31 4C17 .5 4 8.500 3.500 21.500 3 35 14.500 42 26 41 38 40 46 31.500 45.500 20.500 45 9 34 2.500 22 4 10 5.500 1.500 13 2 23.500 2.500 35 13 43.500 27 42.500 40 41.500 47.500 31 46.500 19.500 45.800 12 41 6.500 35 4"/></svg>`
         );
         cell.setAttribute("aria-label", `${d} Jun ${year} - Hari Majlis`);
       }
