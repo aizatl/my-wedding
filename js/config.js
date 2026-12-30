@@ -78,27 +78,33 @@ window.WEDDING_CONFIG = {
     accountNumber: "XXXX XXXX XXXX",
   },
 
-  // Hubungi / Family Contacts (replace with real phone numbers without spaces/dashes for WhatsApp)
-  contacts: [
-    {
-      name: "Haji Nasir",
-      role: "Bapa Pengantin Lelaki",
-      phoneDisplay: "+60 12-345 6789",
-      phoneRaw: "60123456789",
-    },
-    {
-      name: "Hajah Suraya",
-      role: "Ibu Pengantin Lelaki",
-      phoneDisplay: "+60 12-345 6790",
-      phoneRaw: "60123456790",
-    },
-    {
-      name: "Wakil Keluarga",
-      role: "Keluarga Pengantin Perempuan",
-      phoneDisplay: "+60 12-345 6791",
-      phoneRaw: "60123456791",
-    },
-  ],
+  // Hubungi / Family Contacts (synced with updated wedding mock.pdf)
+  contactsBySide: {
+    groomTitle: "Pihak Pengantin Lelaki",
+    groom: [
+      {
+        name: "Sila Kemaskini",
+        role: "Wakil Lelaki",
+        phoneDisplay: "Nombor belum diisi",
+        phoneRaw: "", // e.g. "60123456789"
+      },
+    ],
+    brideTitle: "Pihak Pengantin Perempuan",
+    bride: [
+      {
+        name: "Fadzilah (Ibu)",
+        role: "Ibu Pengantin Perempuan",
+        phoneDisplay: "013-405 9288",
+        phoneRaw: "60134059288",
+      },
+      {
+        name: "Fauzan (Abang)",
+        role: "Abang Pengantin Perempuan",
+        phoneDisplay: "013-505 3473",
+        phoneRaw: "60135053473",
+      },
+    ],
+  },
 
   // Background Music
   // Drop your own MP3 at "assets/music.mp3" to play it automatically.

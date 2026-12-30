@@ -15,6 +15,7 @@
   const slides = Array.from(document.querySelectorAll(".slide"));
   const slideRail = document.getElementById("slideRail");
   const slideBadge = document.getElementById("slideBadge");
+  const progressFill = document.getElementById("progressFill");
   const dockBtns = Array.from(document.querySelectorAll(".dock-btn"));
   const musicToggleBtn = document.getElementById("musicToggleBtn");
   const toastEl = document.getElementById("toast");
@@ -115,35 +116,84 @@
       `;
     }
 
-    // Contacts
-    const contactsList = document.getElementById("contactsList");
-    contactsList.innerHTML = "";
-    CFG.contacts.forEach((c) => {
-      const row = document.createElement("div");
-      row.className = "contact-row";
-      const waText = encodeURIComponent(
-        `Assalamualaikum ${c.name}, saya ingin bertanya mengenai majlis perkahwinan ${CFG.shortNames.groom} & ${CFG.shortNames.bride}.`
-      );
-      row.innerHTML = `
-        <div class="contact-info">
-          <strong>${escapeHtml(c.name)}</strong>
-          <span>${escapeHtml(c.role)} • ${escapeHtml(c.phoneDisplay)}</span>
-        </div>
-        <div class="contact-actions">
-          <a href="tel:${escapeAttr(c.phoneRaw)}" class="icon-circle" aria-label="Telefon ${escapeAttr(c.name)}" title="Telefon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.8 4.5h3l1.4 3.7-2 1.4a13.2 13.2 0 0 0 5.2 5.2l1.4-2 3.7 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.8 6.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a href="https://wa.me/${escapeAttr(c.phoneRaw)}?text=${waText}" target="_blank" rel="noopener noreferrer" class="icon-circle" aria-label="WhatsApp ${escapeAttr(c.name)}" title="WhatsApp">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 11.5a8.2 8.2 0 0 1-12.3 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      `;
-      contactsList.appendChild(row);
-    });
+    // Contacts (2-column layout matching updated wedding mock.pdf)
+    renderContactsTwoCol();
+  }
+
+  function renderContactsTwoCol() {
+    const wrap = document.getElementById("contactsColumns");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+
+    const data = CFG.contactsBySide;
+    if (!data) return;
+
+    const buildCol = (title, items) => {
+      const col = document.createElement("div");
+      col.className = "contact-col";
+      const heading = document.createElement("p");
+      heading.className = "contact-col-title";
+      heading.textContent = title;
+      col.appendChild(heading);
+
+      (items || []).forEach((c) => {
+        const hasPhone = Boolean(c.phoneRaw && c.phoneRaw.trim());
+        const item = document.createElement("div");
+        item.className = "contact-person" + (hasPhone ? "" : " is-placeholder");
+
+        const phoneSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 4.5h3l1.4 3.7-2 1.4a13.2 13.2 0 0 0 5.2 5.2l1.4-2 3.7 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.8 6.7a2 2 0 0 1 2-2.2Z" fill="currentColor"/></svg>`;
+        const waSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.2 8.2 0 0 1-12.3 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+
+        if (hasPhone) {
+          const waText = encodeURIComponent(
+            `Assalamualaikum ${c.name}, saya ingin bertanya mengenai majlis perkahwinan ${CFG.shortNames.groom} & ${CFG.shortNames.bride}.`
+          );
+          item.innerHTML = `
+            <a href="tel:${escapeAttr(c.phoneRaw)}" class="espresso-phone-btn" aria-label="Telefon ${escapeAttr(c.name)}" title="Telefon">
+              ${phoneSvg}
+            </a>
+            <div class="contact-person-meta">
+              <a href="tel:${escapeAttr(c.phoneRaw)}" class="contact-phone-num">${escapeHtml(c.phoneDisplay)}</a>
+              <span class="contact-person-name">${escapeHtml(c.name)}</span>
+              <a href="https://wa.me/${escapeAttr(c.phoneRaw)}?text=${waText}" target="_blank" rel="noopener noreferrer" class="contact-wa-link">
+                ${waSvg}<span>WhatsApp</span>
+              </a>
+            </div>
+          `;
+        } else {
+          item.innerHTML = `
+            <span class="espresso-phone-btn muted" aria-hidden="true">
+              ${phoneSvg}
+            </span>
+            <div class="contact-person-meta">
+              <span class="contact-phone-num">${escapeHtml(c.name)}</span>
+              <span class="contact-person-name">${escapeHtml(c.phoneDisplay)}</span>
+            </div>
+          `;
+        }
+        col.appendChild(item);
+      });
+      return col;
+    };
+
+    const divider = document.createElement("div");
+    divider.className = "vertical-ornament";
+    divider.setAttribute("aria-hidden", "true");
+    divider.innerHTML = `
+      <span class="vo-diamond-tip"></span>
+      <span class="vo-line"></span>
+      <span class="vo-cluster">
+        <span class="vo-d sm"></span>
+        <span class="vo-d lg"></span>
+        <span class="vo-d sm"></span>
+      </span>
+      <span class="vo-line"></span>
+      <span class="vo-diamond-tip"></span>
+    `;
+
+    wrap.appendChild(buildCol(data.groomTitle, data.groom));
+    wrap.appendChild(divider);
+    wrap.appendChild(buildCol(data.brideTitle, data.bride));
   }
 
   function renderHosts(containerId, names) {
@@ -325,6 +375,19 @@
 
     slides.forEach((s) => observer.observe(s));
 
+    // Smooth top hairline scroll progress indicator
+    const updateProgress = () => {
+      if (!progressFill) return;
+      const maxScroll = Math.max(
+        1,
+        slidesViewport.scrollHeight - slidesViewport.clientHeight
+      );
+      const ratio = Math.min(1, Math.max(0, slidesViewport.scrollTop / maxScroll));
+      progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    slidesViewport.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
     // Keyboard slide navigation (ArrowDown / ArrowUp / PageDown / PageUp)
     window.addEventListener("keydown", (e) => {
       if (!cardShell.classList.contains("is-open")) return;
@@ -359,6 +422,26 @@
     document.getElementById("copyAccBtn").addEventListener("click", () => {
       copyText(CFG.gift.accountNumber, "Nombor akaun disalin!");
     });
+
+    const shareBtn = document.getElementById("shareCardBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        const shareData = {
+          title: `${CFG.title} — ${CFG.shortNames.groom} & ${CFG.shortNames.bride}`,
+          text: `Jemputan ${CFG.title} ${CFG.shortNames.groom} & ${CFG.shortNames.bride} • ${CFG.displayDateFull} di ${CFG.venueName}`,
+          url: window.location.href,
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch {
+            // User cancelled or share unsupported — fall back to copy
+          }
+        }
+        copyText(window.location.href, "Pautan kad disalin!");
+      });
+    }
   }
 
   async function copyText(text, okMsg) {

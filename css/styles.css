@@ -74,11 +74,40 @@ body {
   overflow: hidden;
   background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(147, 100, 70, 0.03) 1px, transparent 0),
-    radial-gradient(rgba(77, 46, 26, 0.025) 1px, transparent 0);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
-  box-shadow: 0 24px 80px rgba(77, 46, 26, 0.26);
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 246, 0.36), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(147, 100, 70, 0.06), transparent 46%),
+    radial-gradient(rgba(147, 100, 70, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(77, 46, 26, 0.024) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px, 22px 22px;
+  background-position: 0 0, 0 0, 0 0, 11px 11px;
+  box-shadow: 0 28px 90px rgba(77, 46, 26, 0.28);
+}
+
+/* Delicate Top Reading Progress Hairline */
+.progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 30;
+  background: rgba(147, 100, 70, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.6s;
+}
+
+.card-shell.is-open .progress-track {
+  opacity: 1;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bronze) 0%, #c19675 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
 }
 
 @media (min-width: 520px) {
@@ -636,7 +665,7 @@ body {
 
 .cover-hands {
   position: absolute;
-  top: 11%;
+  top: 10%;
   left: 0;
   right: 0;
   height: 36%;
@@ -647,26 +676,61 @@ body {
 .hand-img {
   position: absolute;
   user-select: none;
-  filter: drop-shadow(0 12px 18px rgba(77, 46, 26, 0.12));
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+  /* Soft warm shadow so the ink-sketched hands sit naturally on cotton paper */
+  filter: drop-shadow(0 8px 14px rgba(77, 46, 26, 0.09));
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease;
 }
 
 .hand-groom {
-  left: -4px;
-  top: 28%;
-  width: 56%;
-  max-width: 245px;
+  left: -3px;
+  top: 29%;
+  width: 55%;
+  max-width: 242px;
   opacity: 0;
   transform: translateX(-48px);
 }
 
 .hand-bride {
-  right: -4px;
-  top: 2%;
-  width: 57%;
-  max-width: 250px;
+  right: -3px;
+  top: 1%;
+  width: 56%;
+  max-width: 246px;
   opacity: 0;
   transform: translateX(48px);
+}
+
+.fingertip-glow {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 232, 0.72) 0%,
+    rgba(193, 150, 117, 0.22) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-shell.is-open .slide-cover.in-view .fingertip-glow {
+  animation: fingertipPulse 4.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes fingertipPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
 }
 
 .card-shell.is-open .slide-cover.in-view .hand-groom {
@@ -927,11 +991,14 @@ body {
 }
 
 .paper-card {
+  position: relative;
   width: 100%;
   background: var(--paper-card);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-soft);
+  outline: 1px solid rgba(255, 252, 248, 0.5);
+  outline-offset: -4px;
   border-radius: 20px;
   padding: 18px 18px;
   box-shadow: var(--shadow-card);
@@ -1711,80 +1778,179 @@ body {
 .contacts-wrap {
   width: 100%;
   margin-top: 2px;
+  padding: 11px 10px 12px;
 }
 
 .contacts-title {
   font-style: italic;
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--bronze);
-  margin-bottom: 6px;
+  color: var(--espresso);
+  margin-bottom: 8px;
 }
 
-.contacts-list {
-  display: flex;
-  flex-direction: column;
+.contacts-columns {
+  display: grid;
+  grid-template-columns: 1fr 16px 1fr;
+  align-items: stretch;
   gap: 6px;
 }
 
-.contact-row {
+.contact-col {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 12px;
-  background: var(--paper-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 14px;
+  flex-direction: column;
+  gap: 8px;
   text-align: left;
 }
 
-.contact-info strong {
-  display: block;
+.contact-col-title {
   font-style: italic;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.67rem;
+  font-weight: 500;
   color: var(--espresso);
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 1px;
 }
 
-.contact-info span {
-  display: block;
-  font-style: italic;
-  font-size: 0.66rem;
-  color: var(--espresso-muted);
-}
-
-.contact-actions {
+.contact-person {
   display: flex;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 7px;
 }
 
-.icon-circle {
-  width: 30px;
-  height: 30px;
+.espresso-phone-btn {
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
+  background: var(--espresso);
+  color: #fdf8f2;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-soft);
-  background: rgba(255, 252, 248, 0.9);
+  flex-shrink: 0;
+  margin-top: 1px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(77, 46, 26, 0.2);
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+
+.espresso-phone-btn:hover {
+  background: var(--bronze);
+  transform: scale(1.06);
+}
+
+.espresso-phone-btn.muted {
+  background: rgba(77, 46, 26, 0.28);
+  box-shadow: none;
+}
+
+.espresso-phone-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.contact-person-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.28;
+}
+
+.contact-phone-num {
+  font-style: italic;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--espresso);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-person-name {
+  font-style: italic;
+  font-size: 0.66rem;
+  color: var(--espresso-soft);
+}
+
+.contact-person.is-placeholder .contact-phone-num {
+  color: var(--espresso-muted);
+  font-weight: 500;
+}
+
+.contact-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 0.62rem;
   color: var(--bronze-deep);
   text-decoration: none;
-  transition: background 0.18s ease, transform 0.15s ease;
+  width: fit-content;
+  border-bottom: 1px dotted rgba(147, 100, 70, 0.5);
 }
 
-.icon-circle:hover {
+.contact-wa-link:hover {
+  color: var(--espresso);
+}
+
+.contact-wa-link svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Vertical Diamond Ornamental Divider (mirrors updated wedding mock.pdf P2) */
+.vertical-ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.vo-line {
+  width: 1px;
+  flex: 1;
+  min-height: 14px;
+  background: rgba(147, 100, 70, 0.45);
+}
+
+.vo-diamond-tip {
+  width: 4px;
+  height: 4px;
   background: var(--bronze);
-  color: #fdf8f2;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
-.icon-circle svg {
-  width: 14px;
-  height: 14px;
+.vo-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+}
+
+.vo-d {
+  border: 1px solid var(--bronze);
+  transform: rotate(45deg);
+  background: var(--paper-solid);
+}
+
+.vo-d.sm {
+  width: 4px;
+  height: 4px;
+}
+
+.vo-d.lg {
+  width: 6px;
+  height: 6px;
 }
 
 .card-footer {
-  margin-top: 4px;
+  margin-top: 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1795,17 +1961,28 @@ body {
   font-family: var(--font-script);
   font-size: 1.55rem;
   color: var(--espresso);
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .footer-tag {
   font-style: italic;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--bronze);
 }
 
-.back-top-btn {
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 2px;
+}
+
+.footer-dot {
+  color: var(--bronze);
+  font-size: 0.7rem;
+}
+
+.footer-link-btn {
   background: none;
   border: none;
   font-family: var(--font-serif);
@@ -1815,6 +1992,10 @@ body {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.footer-link-btn:hover {
+  color: var(--espresso);
 }
 
 /* ==========================================================
@@ -1938,7 +2119,13 @@ body {
     height: 132px;
   }
   .wishes-list {
-    max-height: 92px;
+    max-height: 82px;
+  }
+  .contacts-wrap {
+    padding: 8px 8px 9px;
+  }
+  .contacts-title {
+    margin-bottom: 5px;
   }
 }
 

@@ -37,6 +37,11 @@
 
     <!-- Centered Mobile-First Card Shell -->
     <div class="card-shell" id="cardShell">
+      <!-- Subtle Progress Hairline -->
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
       <!-- Subtle Botanical Petals Canvas -->
       <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
 
@@ -169,6 +174,7 @@
               alt=""
               class="hand-img hand-groom"
             />
+            <span class="fingertip-glow" aria-hidden="true"></span>
             <img
               src="assets/bride-hand.png"
               alt=""
@@ -814,20 +820,26 @@
               </form>
             </div>
 
-            <!-- Family Contacts -->
-            <div class="contacts-wrap reveal delay-3">
-              <p class="contacts-title">Orang Untuk Dihubungi</p>
-              <div class="contacts-list" id="contactsList">
-                <!-- Populated from config.js -->
+            <!-- Family Contacts (2-Column Stationery Layout matching updated mock PDF) -->
+            <div class="contacts-wrap paper-card reveal delay-3">
+              <p class="contacts-title">HUBUNGI</p>
+              <div class="contacts-columns" id="contactsColumns">
+                <!-- Populated from config.js with vertical diamond divider -->
               </div>
             </div>
 
             <footer class="card-footer reveal delay-4">
               <p class="footer-names">Aizat &amp; Amira</p>
               <p class="footer-tag" data-bind="hashtag">#AizatAmira2027</p>
-              <button type="button" class="back-top-btn" data-goto="slide-utama">
-                Kembali ke Atas ↑
-              </button>
+              <div class="footer-actions">
+                <button type="button" class="footer-link-btn" id="shareCardBtn">
+                  Kongsi Kad
+                </button>
+                <span class="footer-dot" aria-hidden="true">•</span>
+                <button type="button" class="footer-link-btn" data-goto="slide-utama">
+                  Kembali ke Atas ↑
+                </button>
+              </div>
             </footer>
           </div>
         </section>
