@@ -692,7 +692,7 @@
     resize();
     window.addEventListener("resize", resize);
 
-    const petals = Array.from({ length: 14 }, () => ({
+    const petals = Array.from({ length: 50 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 2.5 + Math.random() * 4,
@@ -702,7 +702,7 @@
       rot: Math.random() * Math.PI,
       rotSpeed: (Math.random() - 0.5) * 0.015,
       alpha: 0.16 + Math.random() * 0.22,
-      color: Math.random() > 0.45 ? "244, 238, 230" : "196, 164, 136",
+      color: Math.random() > 0.65 ? "244, 238, 230" : "196, 164, 136",
     }));
 
     function draw() {
