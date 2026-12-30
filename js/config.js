@@ -24,6 +24,7 @@ window.WEDDING_CONFIG = {
     "Dengan penuh kesyukuran dan seikhlas hati kami menjemput Dato/Datin/Tuan/Puan/Encik/Cik sekeluarga bagi meraikan majlis perkahwinan anakanda kami",
 
   // Event Date & Time (Malaysia Time, UTC+8)
+  // If the date, time or venue changes, also update assets/walimatul-urus.ics (Apple Calendar)
   eventDateISO: "2027-06-05T11:00:00+08:00",
   eventEndISO: "2027-06-05T16:00:00+08:00",
   displayDateShort: "05.06.2027",
@@ -110,8 +111,8 @@ window.WEDDING_CONFIG = {
   },
 
   // Background Music
-  // Drop your own MP3 at "assets/music.mp3" to play it automatically.
-  // If not found, a gentle built-in ambient music-box melody plays instead.
+  // To change the song, replace the file "assets/music.mp3".
+  // The current file starts at 0:14 of the original and has its fade in and fade out built in.
   musicFilePath: "assets/music.mp3",
 
   // Optional RSVP Webhook (e.g. Google Apps Script / Formspree endpoint)

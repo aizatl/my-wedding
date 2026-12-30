@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aizat dan Amira//Walimatul Urus//MS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walimatul-urus-20270605@aizat-amira
+DTSTAMP:20261230T000000Z
+DTSTART:20270605T030000Z
+DTEND:20270605T080000Z
+SUMMARY:Walimatul Urus: Aizat & Amira
+DESCRIPTION:Walimatul Urus Muhamad Aizat bin Nasir & Nur Amira Izzaty bin
+ ti Mohamad di Dewan Telekom\, Taiping.
+LOCATION:Dewan Telekom\, Taiping\, Perak\, Malaysia
+END:VEVENT
+END:VCALENDAR

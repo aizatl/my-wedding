@@ -282,6 +282,7 @@
             entry.target.classList.add("in-view");
             const idx = Number(entry.target.dataset.index || 0);
             activeSlideIndex = idx;
+            slides.forEach((s, i) => s.classList.toggle("is-current", i === idx));
             railDots.forEach((d, i) => d.classList.toggle("active", i === idx));
             const navKey = entry.target.dataset.nav;
             dockBtns.forEach((b) =>
@@ -612,61 +613,31 @@
   }
 
   // ------------------------------------------------------------------
-  // 8. Background Music (MP3 if present, else gentle Web Audio music box)
+  // 8. Background Music
   // ------------------------------------------------------------------
+  const song = new Audio(CFG.musicFilePath);
+  song.preload = "auto";
+  song.loop = true;
+  song.volume = 0.9;
+
   const audioPlayer = {
     isPlaying: false,
-    mode: "none",
-    htmlAudio: null,
-    ctx: null,
-    synthTimer: null,
-    step: 0,
 
     async start() {
-      if (this.isPlaying) return;
       this.isPlaying = true;
       musicToggleBtn.classList.add("playing");
-
-      // Try custom MP3 first (only once)
-      if (this.mode === "none" && CFG.musicFilePath) {
-        const audio = new Audio(CFG.musicFilePath);
-        audio.loop = true;
-        audio.volume = 0.42;
-        try {
-          await audio.play();
-          if (!this.isPlaying) {
-            audio.pause();
-            return;
-          }
-          this.htmlAudio = audio;
-          this.mode = "mp3";
-          return;
-        } catch {
-          this.mode = "synth";
-          if (!this.isPlaying) return;
-        }
+      try {
+        await song.play();
+      } catch {
+        // stop() interrupts a song that is still loading; that is not a failure
+        if (this.isPlaying) this.stop();
       }
-
-      if (this.mode === "mp3" && this.htmlAudio) {
-        try {
-          await this.htmlAudio.play();
-          return;
-        } catch {
-          this.mode = "synth";
-        }
-      }
-
-      this.startSynth();
     },
 
     stop() {
       this.isPlaying = false;
       musicToggleBtn.classList.remove("playing");
-      if (this.htmlAudio) this.htmlAudio.pause();
-      if (this.synthTimer) {
-        clearInterval(this.synthTimer);
-        this.synthTimer = null;
-      }
+      song.pause();
     },
 
     toggle() {
@@ -678,47 +649,14 @@
         showToast("Muzik dipasang");
       }
     },
-
-    startSynth() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!this.ctx) this.ctx = new AudioCtx();
-      if (this.ctx.state === "suspended") this.ctx.resume();
-
-      // Gentle romantic F-major arpeggio melody (music-box feel)
-      const notes = [
-        349.23, 440.0, 523.25, 659.25, 523.25, 440.0,
-        293.66, 440.0, 523.25, 587.33, 523.25, 440.0,
-        233.08, 349.23, 440.0, 523.25, 440.0, 349.23,
-        261.63, 392.0, 440.0, 523.25, 440.0, 392.0,
-      ];
-
-      const playPluck = (freq) => {
-        if (!this.ctx || !this.isPlaying) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 1.7);
-      };
-
-      playPluck(notes[this.step % notes.length]);
-      this.step += 1;
-
-      this.synthTimer = setInterval(() => {
-        if (!this.isPlaying) return;
-        playPluck(notes[this.step % notes.length]);
-        this.step += 1;
-      }, 620);
-    },
   };
+
+  // Pause when the guest leaves the card, carry on when they come back
+  document.addEventListener("visibilitychange", () => {
+    if (!audioPlayer.isPlaying) return;
+    if (document.hidden) song.pause();
+    else audioPlayer.start();
+  });
 
   musicToggleBtn.addEventListener("click", () => audioPlayer.toggle());
 
