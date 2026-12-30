@@ -237,42 +237,10 @@ body {
   transform: scale(0.92) translateY(-10px);
 }
 
-.monogram-ring {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  border: 1.5px solid var(--bronze);
-  outline: 1px solid rgba(147, 100, 70, 0.28);
-  outline-offset: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(244, 238, 230, 0.7);
-  margin-bottom: 22px;
-  box-shadow: 0 8px 24px rgba(77, 46, 26, 0.08);
-}
-
-.monogram-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  color: var(--bronze);
-}
-
-.monogram-alif {
-  font-family: "Amiri", "Traditional Arabic", serif;
-  font-size: 2.1rem;
-  transform: translateY(5px);
-  line-height: 1;
-}
-
-.monogram-amp {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1;
+.cover-logo {
+  width: 220px;
+  height: auto;
+  margin-bottom: 20px;
 }
 
 .cover-bismillah {
@@ -667,7 +635,9 @@ body {
   user-select: none;
   /* Soft warm shadow so the ink-sketched hands sit naturally on cotton paper */
   filter: drop-shadow(0 8px 14px rgba(77, 46, 26, 0.09));
-  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease;
+  /* Starts while the doors are still opening, so there is no empty moment. Raise 1.7s for slower, lower it for faster.
+     If you change it, keep the 1.95s animation delays below just after 0.15s + this time. */
+  transition: transform 1.7s cubic-bezier(0.4, 0.05, 0.25, 1) 0.15s, opacity 0.2s ease 0.15s;
 }
 
 .hand-groom {
@@ -676,7 +646,7 @@ body {
   width: 55%;
   max-width: 242px;
   opacity: 0;
-  transform: translateX(-48px);
+  transform: translateX(-100%);
 }
 
 .hand-bride {
@@ -685,7 +655,7 @@ body {
   width: 56%;
   max-width: 246px;
   opacity: 0;
-  transform: translateX(48px);
+  transform: translateX(100%);
 }
 
 .fingertip-glow {
@@ -707,7 +677,7 @@ body {
 }
 
 .card-shell.is-open .slide-cover.in-view .fingertip-glow {
-  animation: fingertipPulse 4.8s ease-in-out 1.4s infinite;
+  animation: fingertipPulse 4.8s ease-in-out 1.95s infinite;
 }
 
 @keyframes fingertipPulse {
@@ -725,13 +695,13 @@ body {
 .card-shell.is-open .slide-cover.in-view .hand-groom {
   opacity: 1;
   transform: translateX(0);
-  animation: floatLeft 6.5s ease-in-out 1.4s infinite;
+  animation: floatLeft 6.5s ease-in-out 1.95s infinite;
 }
 
 .card-shell.is-open .slide-cover.in-view .hand-bride {
   opacity: 1;
   transform: translateX(0);
-  animation: floatRight 6.5s ease-in-out 1.4s infinite;
+  animation: floatRight 6.5s ease-in-out 1.95s infinite;
 }
 
 @keyframes floatLeft {
@@ -2083,6 +2053,11 @@ body {
 
 /* Compact screen height adjustments */
 @media (max-height: 700px) {
+  .cover-logo {
+    width: 165px;
+    margin-bottom: 14px;
+  }
+
   .slide {
     padding-top: 48px;
     padding-bottom: calc(var(--dock-height) + 14px);
