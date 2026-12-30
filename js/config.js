@@ -24,13 +24,13 @@ window.WEDDING_CONFIG = {
     "Dengan penuh kesyukuran dan seikhlas hati kami menjemput Dato/Datin/Tuan/Puan/Encik/Cik bagi meraikan majlis perkahwinan anakanda kami",
 
   // Event Date & Time (Malaysia Time, UTC+8)
-  eventDateISO: "2027-06-05T12:00:00+08:00",
+  eventDateISO: "2027-06-05T11:00:00+08:00",
   eventEndISO: "2027-06-05T16:00:00+08:00",
   displayDateShort: "05.06.2027",
   displayDateFull: "05 Jun 2027",
   displayDay: "Sabtu",
-  displayTimeShort: "12:00 - 16:00",
-  displayTimeFull: "12:00 tgh hari - 04:00 petang",
+  displayTimeShort: "11:00 - 16:00",
+  displayTimeFull: "11:00 pagi - 04:00 petang",
 
   // Venue & Navigation
   venueName: "Dewan Telekom, Taiping",

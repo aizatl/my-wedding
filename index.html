@@ -17,7 +17,7 @@
     <meta property="og:title" content="Walimatul Urus — Aizat & Amira" />
     <meta
       property="og:description"
-      content="05 Jun 2027 (Sabtu) | 12:00 - 16:00 • Dewan Telekom, Taiping"
+      content="05 Jun 2027 (Sabtu) | 11:00 - 16:00 • Dewan Telekom, Taiping"
     />
     <meta property="og:type" content="website" />
 
@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
 
@@ -48,19 +48,17 @@
       <!-- ======================== -->
       <!-- SLIDING DOOR COVER GATE  -->
       <!-- ======================== -->
-      <div class="cover-gate" id="coverGate" role="dialog" aria-label="Buka Jemputan">
+      <div class="cover-gate" id="coverGate" role="dialog" aria-label="Open">
         <div class="door door-left" aria-hidden="true">
           <img src="assets/floral.svg" alt="" class="door-floral door-floral-left" />
-          <div class="door-edge"></div>
         </div>
         <div class="door door-right" aria-hidden="true">
           <img src="assets/floral.svg" alt="" class="door-floral door-floral-right" />
-          <div class="door-edge"></div>
         </div>
 
         <div class="cover-center" id="coverCenter">
           <div class="monogram-ring">
-            <span class="monogram-text">A &amp; A</span>
+            <span class="monogram-text" role="img" aria-label="Alif &amp; Alif"><span class="monogram-alif" lang="ar">ا</span><span class="monogram-amp">&amp;</span><span class="monogram-alif" lang="ar">ا</span></span>
           </div>
 
           <img
@@ -105,10 +103,8 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span>Buka Jemputan</span>
+            <span>Open</span>
           </button>
-
-          <p class="cover-hint">Tekan untuk membuka kad digital</p>
         </div>
       </div>
 
@@ -116,7 +112,6 @@
       <!-- TOP FLOATING CONTROLS    -->
       <!-- ======================== -->
       <header class="floating-top" id="floatingTop">
-        <span class="slide-badge" id="slideBadge">1 / 8</span>
         <button
           type="button"
           class="music-btn"
@@ -202,7 +197,7 @@
             <div class="hero-datetime reveal delay-3">
               <span data-bind="displayDateShort">05.06.2027</span>
               <span class="v-pipe" aria-hidden="true"></span>
-              <span data-bind="displayTimeShort">12:00 - 16:00</span>
+              <span data-bind="displayTimeShort">11:00 - 16:00</span>
             </div>
 
             <p class="hero-venue reveal delay-4" data-bind="venueName">
@@ -213,9 +208,9 @@
               type="button"
               class="swipe-cue reveal delay-5"
               data-goto="slide-jemputan"
-              aria-label="Leret ke slaid seterusnya"
+              aria-label="Slide"
             >
-              <span>Leret ke atas</span>
+              <span>Slide</span>
               <svg viewBox="0 0 24 24" class="chevron-icon" aria-hidden="true">
                 <path
                   d="m6 9 6 6 6-6"
@@ -299,7 +294,7 @@
               <p class="inv-place" data-bind="venueName">Dewan Telekom, Taiping</p>
               <p class="inv-prep">pada</p>
               <p class="inv-time" data-bind="displayTimeFull">
-                12:00 tgh hari - 04:00 petang
+                11:00 pagi - 04:00 petang
               </p>
             </div>
           </div>

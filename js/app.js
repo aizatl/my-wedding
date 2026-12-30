@@ -14,7 +14,6 @@
   const slidesViewport = document.getElementById("slidesViewport");
   const slides = Array.from(document.querySelectorAll(".slide"));
   const slideRail = document.getElementById("slideRail");
-  const slideBadge = document.getElementById("slideBadge");
   const progressFill = document.getElementById("progressFill");
   const dockBtns = Array.from(document.querySelectorAll(".dock-btn"));
   const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -361,7 +360,6 @@
             entry.target.classList.add("in-view");
             const idx = Number(entry.target.dataset.index || 0);
             activeSlideIndex = idx;
-            slideBadge.textContent = `${idx + 1} / ${slides.length}`;
             railDots.forEach((d, i) => d.classList.toggle("active", i === idx));
             const navKey = entry.target.dataset.nav;
             dockBtns.forEach((b) =>

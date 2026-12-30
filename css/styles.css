@@ -164,7 +164,6 @@ body {
   background: var(--paper);
   overflow: hidden;
   transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
-  box-shadow: inset 0 0 60px rgba(147, 100, 70, 0.08);
 }
 
 .door-left {
@@ -175,25 +174,23 @@ body {
   right: 0;
 }
 
-.door-edge {
+/* Soft edge shading spans the whole card, so no seam shows where the doors meet */
+.door::after {
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(147, 100, 70, 0.35),
-    transparent
-  );
+  width: 198.02%;
+  box-shadow: inset 0 0 60px rgba(147, 100, 70, 0.08);
+  pointer-events: none;
 }
 
-.door-left .door-edge {
-  right: 0;
-}
-
-.door-right .door-edge {
+.door-left::after {
   left: 0;
+}
+
+.door-right::after {
+  right: 0;
 }
 
 .door-floral {
@@ -256,12 +253,26 @@ body {
 }
 
 .monogram-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--bronze);
+}
+
+.monogram-alif {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: 2.1rem;
+  transform: translateY(5px);
+  line-height: 1;
+}
+
+.monogram-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 500;
-  color: var(--bronze);
-  letter-spacing: 0.06em;
+  line-height: 1;
 }
 
 .cover-bismillah {
@@ -379,15 +390,8 @@ body {
   }
 }
 
-.cover-hint {
-  margin-top: 12px;
-  font-style: italic;
-  font-size: 0.76rem;
-  color: var(--espresso-muted);
-}
-
 /* ==========================================================
-   TOP FLOATING BAR (Badge + Music Disc)
+   TOP FLOATING BAR (Music Disc)
    ========================================================== */
 .floating-top {
   position: absolute;
@@ -397,7 +401,7 @@ body {
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   pointer-events: none;
   opacity: 0;
   transform: translateY(-8px);
@@ -407,21 +411,6 @@ body {
 .card-shell.is-open .floating-top {
   opacity: 1;
   transform: translateY(0);
-}
-
-.slide-badge {
-  pointer-events: auto;
-  font-style: italic;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--espresso-soft);
-  background: rgba(246, 241, 234, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border-soft);
-  padding: 5px 11px;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
 }
 
 .music-btn {
