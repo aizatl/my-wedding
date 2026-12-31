@@ -12,14 +12,14 @@ window.WEDDING_CONFIG = {
     bride: "Amira",
   },
   fullNames: {
-    groom: "Muhamad Aizat bin Haji Nasir",
+    groom: "Muhamad Aizat bin Nasir",
     bride: "Nur Amira Izzaty binti Mohamad",
   },
   hashtag: "#LOML",
 
   // Hosts (exact wording from wedding mock.pdf)
-  hostsGroup1: ["Haji Nasir bin Nayan", "Hajah Suraya binti Mahamood"],
-  hostsGroup2: ["Hajah Fadzilah binti Senawi", "Keluarga"],
+  hostsGroup1: ["Nasir bin Nayan", "Suraya binti Mahamood"],
+  hostsGroup2: ["Fadzilah binti Senawi", "Keluarga"],
   greeting:
     "Dengan penuh kesyukuran dan seikhlas hati kami menjemput Dato/Datin/Tuan/Puan/Encik/Cik sekeluarga bagi meraikan majlis perkahwinan anakanda kami",
 
@@ -121,7 +121,7 @@ window.WEDDING_CONFIG = {
 
   // Optional Calendar Description
   calendarDescription:
-    "Walimatul Urus Muhamad Aizat bin Haji Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
+    "Walimatul Urus Muhamad Aizat bin Nasir & Nur Amira Izzaty binti Mohamad di Dewan Telekom, Taiping.",
 
   // Sample starter wishes (shown before new guest wishes are submitted)
   starterWishes: [
